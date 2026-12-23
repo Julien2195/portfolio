@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <title>Migrer de Symfony 6.4 à 7.4 LTS : méthode et calendrier</title>
-<meta name="description" content="Symfony 6.4 ne reçoit plus de correctifs de sécurité après novembre 2027. Calendrier, choix entre 7.4 LTS et 8.x, méthode en 5 étapes." />
+<meta name="description" content="Symfony 6.4 n'a plus de corrections de bugs et perd ses correctifs de sécurité en novembre 2027. Calendrier, version à viser et méthode en cinq étapes." />
 <meta name="author" content="Julien Lemaitre" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#edb13a" />
@@ -49,11 +49,11 @@
       "description": "Calendrier de support des versions de Symfony, choix entre 7.4 LTS et 8.x, méthode de migration en cinq étapes et pièges fréquents.",
       "inLanguage": "fr-FR",
       "datePublished": "2026-10-02",
-      "dateModified": "2026-10-02",
-      "author": {"@id": "https://julienlemaitre.fr/#person"},
+      "dateModified": "2026-12-24",
+      "author": {"@type": "Person", "@id": "https://julienlemaitre.fr/#person", "name": "Julien Lemaitre", "url": "https://julienlemaitre.fr/"},
       "publisher": {"@id": "https://julienlemaitre.fr/#person"},
       "mainEntityOfPage": "https://julienlemaitre.fr/montee-de-version-symfony",
-      "about": ["Symfony", "Migration Symfony 7", "Symfony 6.4 LTS", "Symfony 7.4 LTS", "PHP 8"],
+      "about": ["Symfony", "Migration Symfony 7", "Symfony 6.4 LTS", "Symfony 7.4 LTS", "PHP 8.5"],
       "image": "https://julienlemaitre.fr/assets/og-vaucluse-2027.png"
     },
     {
@@ -78,12 +78,17 @@
         {
           "@type": "Question",
           "name": "Quand Symfony 6.4 arrive-t-il en fin de support ?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Symfony 6.4 LTS reçoit des corrections de bugs jusqu'en novembre 2026 et des correctifs de sécurité jusqu'en novembre 2027. Après cette date, plus aucune faille découverte ne sera corrigée."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Symfony 6.4 LTS n'a plus de corrections de bugs depuis novembre 2026. Ses correctifs de sécurité continuent jusqu'en novembre 2027. Après cette date, le projet ne corrige plus les failles découvertes sur cette version."}
         },
         {
           "@type": "Question",
           "name": "Faut-il passer en Symfony 7.4 ou en Symfony 8 ?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Pour une application en production qui doit rester stable, Symfony 7.4 LTS est le choix le plus sûr : correctifs de sécurité jusqu'en novembre 2029. Les versions 8.x sont maintenues quelques mois chacune et demandent des mises à jour plus fréquentes, ainsi que PHP 8.4."}
+          "acceptedAnswer": {"@type": "Answer", "text": "Pour une application en production qui doit rester stable, Symfony 7.4 LTS est le choix le plus sûr : correctifs de sécurité jusqu'en novembre 2029. Les versions 8.x sont maintenues environ huit mois chacune et demandent PHP 8.4."}
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle version de PHP pour Symfony 7.4 ?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Symfony 7.4 demande au moins PHP 8.2, mais cette version perd ses correctifs de sécurité le 31 décembre 2026. PHP 8.5 est le meilleur choix : il est maintenu jusqu'à fin 2029, comme Symfony 7.4."}
         },
         {
           "@type": "Question",
@@ -130,6 +135,7 @@
   header.head { padding: 24px 0 40px; }
   .kicker { font-weight: 700; font-stretch: 88%; font-size: 18px; margin: 0 0 14px; }
   h1 { font-size: clamp(38px, 5.6vw, 72px); line-height: .98; margin: 0 0 20px; }
+  .signature { margin: 18px 0 0; font-size: 16px; color: var(--fg-dim); }
   .lede { font-size: 20px; line-height: 1.6; color: var(--fg-muted); margin: 0; }
 
   .key {
@@ -162,6 +168,18 @@
   th { font-weight: 600; background: var(--bg-elev); }
   tr:last-child td { border-bottom: 0; }
   td.num { font-family: var(--mono); font-size: 15px; white-space: nowrap; }
+  @media (max-width: 640px) {
+    table { min-width: 0; font-size: 14px; }
+    pre { padding: 16px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    th, td { padding: 10px 6px; }
+    td.num { font-family: inherit; font-size: 14px; white-space: normal; }
+    .empile, .empile tbody, .empile tr, .empile td { display: block; }
+    .empile thead { display: none; }
+    .empile tr { padding: 14px 16px; border-bottom: 1px solid var(--border-soft); }
+    .empile tr:last-child { border-bottom: 0; }
+    .empile td { padding: 3px 0; border: 0; font-size: 16px; }
+    .empile td[data-l]::before { content: attr(data-l) " : "; font-weight: 600; }
+  }
   tr.focus td { background: var(--accent-soft); }
   .table-note { font-size: 15px; color: var(--fg-dim); margin-top: -12px; }
 
@@ -232,19 +250,15 @@
     <p class="crumbs"><a href="/">Accueil</a> / Montée de version Symfony</p>
 
     <header class="head">
-      <p class="kicker">Montée de version Symfony</p>
       <h1>Migrer de Symfony&nbsp;6.4 à&nbsp;7.4 LTS</h1>
       <p class="lede">
-        Symfony&nbsp;6.4 ne recevra plus de correctifs de sécurité après novembre 2027.
-        Voici le calendrier des versions, la version à&nbsp;viser et la méthode que
-        j'applique pour migrer une application en production sans la casser.
+        Symfony&nbsp;6.4 ne reçoit plus de corrections de bugs depuis novembre 2026, et ses correctifs de sécurité s'arrêtent en novembre 2027. Voici quelle version viser et comment je mène une montée de version Symfony sur une application en production.
       </p>
+      <p class="signature">Par <a href="/developpeur-symfony-freelance">Julien Lemaitre, développeur Symfony</a>. Mis à&nbsp;jour le <time datetime="2026-12-24">24&nbsp;décembre 2026</time>.</p>
     </header>
 
     <div class="key">
-      <p><strong>En bref&nbsp;:</strong> visez Symfony&nbsp;7.4 LTS, maintenu jusqu'en novembre 2029.
-      Mettez d'abord votre application à&nbsp;jour en 6.4, supprimez toutes les dépréciations,
-      puis changez de version majeure. Le travail se fait avant le changement de version, pas pendant.</p>
+      <p><strong>En bref&nbsp;:</strong> visez Symfony&nbsp;7.4 LTS, maintenu jusqu'en novembre 2029, avec PHP&nbsp;8.5. Supprimez toutes les dépréciations en restant en 6.4, puis changez de version majeure. L'essentiel du travail se fait avant ce changement.</p>
     </div>
 
     <article>
@@ -270,10 +284,7 @@
         Dates issues du calendrier officiel publié sur symfony.com/releases. Vérifiez-y la version exacte de votre projet.
       </p>
       <p>
-        Concrètement, si votre application tourne en 6.4, elle ne recevra plus de corrections
-        de bugs à&nbsp;partir de novembre 2026, et plus de correctifs de sécurité un an plus tard. C'est le bon
-        moment pour planifier la migration&nbsp;: assez tôt pour la mener sans urgence, et sur une base
-        encore maintenue.
+        Si votre application tourne en 6.4, elle ne reçoit donc déjà plus que des correctifs de sécurité, pour moins d'un an. C'est assez pour préparer la migration sans se presser.
       </p>
 
       <h2 id="quelle-version">7.4 LTS ou Symfony&nbsp;8&nbsp;?</h2>
@@ -283,11 +294,10 @@
       </p>
       <ul>
         <li><strong>Symfony&nbsp;7.4 LTS</strong> convient à&nbsp;une application métier qui doit rester stable&nbsp;: une migration maintenant, puis plus de changement de version majeure avant 2029.</li>
-        <li><strong>Symfony&nbsp;8.x</strong> convient à&nbsp;une équipe qui met à&nbsp;jour ses dépendances en continu et veut les dernières fonctionnalités. Il faut alors suivre une nouvelle version tous les six mois.</li>
+        <li><strong>Symfony&nbsp;8.x</strong> convient à&nbsp;une équipe qui met à&nbsp;jour ses dépendances en continu. Il faut alors suivre une nouvelle version tous les six mois. La 8.0, sortie en novembre 2025, n'est plus maintenue depuis juillet 2026.</li>
       </ul>
       <p>
-        Dans la plupart des cas, je recommande la 7.4. Et une application propre en 7.4, sans
-        dépréciation, sera ensuite simple à&nbsp;passer en 8.
+        Dans la plupart des cas, je recommande la 7.4. Une application en 7.4 sans dépréciation passera plus facilement en 8 le jour venu.
       </p>
 
       <h2 id="methode">La méthode en cinq étapes</h2>
@@ -296,7 +306,7 @@
           <h3>Faire l'état des lieux</h3>
           <p>
             Lister les dépendances et leur compatibilité avec Symfony&nbsp;7, vérifier la version de PHP
-            (Symfony&nbsp;7 demande au moins PHP&nbsp;8.2), et mesurer la couverture de tests.
+            (Symfony&nbsp;7.4 demande au moins PHP&nbsp;8.2, <a href="#php">je conseille 8.5</a>), et mesurer la couverture de tests.
             Deux commandes donnent une première vue&nbsp;:
           </p>
 <pre><code>composer outdated "symfony/*"
@@ -306,17 +316,13 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
         <li>
           <h3>Poser des tests sur ce qui marche</h3>
           <p>
-            Avant de toucher au code, il faut un filet. Pas besoin d'une couverture complète&nbsp;:
-            des tests fonctionnels sur les parcours critiques (connexion, paiement, API exposées)
-            suffisent à&nbsp;détecter une régression.
+            Avant de toucher au code, écrivez des tests fonctionnels sur les parcours que vous ne pouvez pas vous permettre de casser, comme la connexion, le paiement ou les API exposées. C'est suffisant pour commencer, même sans couverture complète.
           </p>
         </li>
         <li>
           <h3>Supprimer les dépréciations en 6.4</h3>
           <p>
-            C'est le cœur du travail. Toutes les fonctionnalités retirées en 7.0 sont déjà signalées
-            comme dépréciées en 6.4. On les corrige une par une, en restant sur la version actuelle,
-            avec la barre de débogage et le rapport de dépréciations de PHPUnit. Rector automatise
+            Tout ce qui a été retiré en 7.0 est déjà signalé comme déprécié en 6.4. On corrige donc ces points un par un sans changer de version, avec la barre de débogage et le rapport de dépréciations de PHPUnit. Rector automatise
             une partie des changements, par exemple le passage des annotations aux attributs PHP.
           </p>
         </li>
@@ -358,10 +364,9 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
         internes cassent à&nbsp;chaque version. Mieux vaut les réécrire une fois pour qu'ils passent par les
         interfaces publiques.
       </p>
-      <h3>La version de PHP</h3>
+      <h3 id="php">La version de PHP</h3>
       <p>
-        Passer de PHP&nbsp;8.1 à&nbsp;8.2 ou plus impose parfois de mettre à&nbsp;jour l'image Docker, la configuration
-        de l'hébergement et la CI en même temps. À&nbsp;prévoir dans le plan, pas à&nbsp;découvrir le jour du déploiement.
+        Symfony&nbsp;7 accepte PHP&nbsp;8.2, mais cette version perd ses correctifs de sécurité le 31&nbsp;décembre 2026. Visez PHP&nbsp;8.5, maintenu jusqu'à&nbsp;fin 2029, donc aussi longtemps que Symfony&nbsp;7.4. Si une dépendance vous bloque, passez d'abord en 8.4, qui reçoit des correctifs de sécurité jusqu'à&nbsp;fin 2028. Le changement touche souvent l'image Docker, l'hébergement et la CI en même temps, donc prévoyez-le dans le plan.
       </p>
 
       <h2 id="retour">Retour d'expérience&nbsp;: un service de paiement</h2>
@@ -386,18 +391,22 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
         <li><strong>La migration</strong>, lot par lot, avec les tests qui la sécurisent et une documentation des changements pour votre équipe.</li>
       </ol>
       <p>
-        Je travaille à&nbsp;distance, partout en France, en direct ou en sous-traitance pour une agence ou une ESN.
+        Je travaille à&nbsp;distance, partout en France, en direct ou en sous-traitance pour une agence ou une ESN. <a href="/developpeur-symfony-freelance">Voir mes missions et mes références</a>
       </p>
 
       <h2 id="faq">Questions fréquentes</h2>
       <div class="faq">
         <details>
           <summary>Quand Symfony&nbsp;6.4 arrive-t-il en fin de support&nbsp;?</summary>
-          <p>Symfony&nbsp;6.4 LTS reçoit des corrections de bugs jusqu'en novembre 2026 et des correctifs de sécurité jusqu'en novembre 2027. Après cette date, plus aucune faille découverte ne sera corrigée.</p>
+          <p>Symfony&nbsp;6.4 LTS n'a plus de corrections de bugs depuis novembre 2026. Ses correctifs de sécurité continuent jusqu'en novembre 2027. Après cette date, le projet ne corrige plus les failles découvertes sur cette version.</p>
         </details>
         <details>
           <summary>Faut-il passer en Symfony&nbsp;7.4 ou en Symfony&nbsp;8&nbsp;?</summary>
-          <p>Pour une application en production qui doit rester stable, Symfony&nbsp;7.4 LTS est le choix le plus sûr&nbsp;: correctifs de sécurité jusqu'en novembre 2029. Les versions 8.x sont maintenues quelques mois chacune et demandent des mises à&nbsp;jour plus fréquentes, ainsi que PHP&nbsp;8.4.</p>
+          <p>Pour une application en production qui doit rester stable, Symfony&nbsp;7.4 LTS est le choix le plus sûr&nbsp;: correctifs de sécurité jusqu'en novembre 2029. Les versions 8.x sont maintenues environ huit mois chacune et demandent PHP&nbsp;8.4.</p>
+        </details>
+        <details>
+          <summary>Quelle version de PHP pour Symfony&nbsp;7.4&nbsp;?</summary>
+          <p>Symfony&nbsp;7.4 demande au moins PHP&nbsp;8.2, mais cette version perd ses correctifs de sécurité le 31&nbsp;décembre 2026. PHP&nbsp;8.5 est le meilleur choix&nbsp;: il est maintenu jusqu'à fin 2029, comme Symfony&nbsp;7.4.</p>
         </details>
         <details>
           <summary>Peut-on migrer directement de Symfony&nbsp;5.4 à&nbsp;7.4&nbsp;?</summary>
@@ -417,13 +426,13 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
         </p>
         <div class="actions">
           <a class="btn btn-primary" data-umami-event="contact-migration" href="mailto:julien@julienlemaitre.fr?subject=Mont%C3%A9e%20de%20version%20Symfony">Écrire un email</a>
-          <a class="btn btn-ghost" data-umami-event="linkedin-migration" href="https://www.linkedin.com/in/julienltm" target="_blank" rel="noopener">Me contacter sur LinkedIn ↗</a>
+          <a class="btn btn-ghost" data-umami-event="appel-migration" href="tel:+33620531046">Appeler le 06 20 53 10 46</a>
         </div>
       </section>
 
       <p class="sources">
         Source du calendrier&nbsp;: <a href="https://symfony.com/releases" target="_blank" rel="noopener">symfony.com/releases</a>.
-        Page mise à&nbsp;jour le 2&nbsp;octobre 2026.
+        Dates de PHP&nbsp;: <a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener">php.net</a>.
       </p>
     </article>
   </div>

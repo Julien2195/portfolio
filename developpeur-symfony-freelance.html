@@ -306,8 +306,8 @@
 <h2>Ce que vous pouvez me confier</h2>
 <ul class="lignes">
 <li><h3>Du renfort dans l'équipe</h3><p>Je prends des tickets, je participe aux revues de code et je travaille sur vos outils, en PHP/Symfony comme en TypeScript.</p></li>
-<li><h3>Une montée de version</h3><p>Symfony&nbsp;6.4 vers 7.4, PHP&nbsp;8.2 et <span class="nw">au-delà</span>, lot par lot, avec des tests avant de toucher au code. <a href='/montee-de-version-symfony'>La méthode complète</a></p></li>
-<li><h3>Des échanges entre logiciels</h3><p>ERP, CRM, paiement, applications de terrain. Files d'attente, reprise sur erreur et alertes, pour savoir tout de suite quand un échange échoue.</p></li>
+<li><h3>Une montée de version</h3><p>Symfony&nbsp;6.4 vers 7.4 et PHP&nbsp;8.5, lot par lot, avec des tests avant de toucher au code. <a href='/montee-de-version-symfony'>La méthode complète</a></p></li>
+<li><h3>Des échanges entre logiciels</h3><p>ERP, CRM, paiement, applications de terrain. Files d'attente, reprise sur erreur et alertes, pour savoir tout de suite quand un échange échoue. <a href="/blog/n8n-vs-make-vs-zapier-2026">Comparer n8n, Make et Zapier</a></p></li>
 <li><h3>Un code que personne n'ose toucher</h3><p>Je commence par le lire et par ajouter des tests sur les parties sensibles. Ensuite je corrige et je le fais évoluer.</p></li>
 </ul>
 <div class="actions rappel"><p>Une mission à&nbsp;me décrire&nbsp;?</p><a class="bouton" href="tel:+33620531046" data-umami-event="appel-mission">Appeler le 06 20 53 10 46</a><a class="lien" href="mailto:julien@julienlemaitre.fr" data-umami-event="mail-mission">Écrire un message</a></div>
@@ -315,11 +315,11 @@
 
 <section class="calcaire bande"><div class="large deux">
 <div><h2>PHP&nbsp;8.2 n'a plus de correctifs de sécurité en 2027</h2>
-<p class="chapo">Son support s'arrête le 31&nbsp;décembre 2026. Symfony&nbsp;6.4 ne reçoit déjà plus de corrections de bugs, et ses correctifs de sécurité s'arrêtent en novembre 2027. Changer la version prend trois lignes. Adapter l'application derrière demande plus de travail.</p>
+<p class="chapo">Son support s'arrête le 31&nbsp;décembre 2026. Symfony&nbsp;6.4 ne reçoit déjà plus de corrections de bugs, et ses correctifs de sécurité s'arrêtent en novembre 2027. Je conseille PHP&nbsp;8.5, maintenu jusqu'à fin 2029 comme Symfony&nbsp;7.4. Changer la version prend trois lignes. Adapter l'application derrière demande plus de travail.</p>
 <p style="margin-top:8px"><a class="lien" style="display:inline-block" href="/montee-de-version-symfony"><b>Le calendrier et les blocages fréquents</b></a></p></div>
 <pre class="code" aria-label="Extrait d'un fichier composer.json avant et après migration"><code>  "require": {
 <del>-   "php": "&gt;=8.1",</del>
-<ins>+   "php": "&gt;=8.4",</ins>
+<ins>+   "php": "&gt;=8.5",</ins>
 <del>-   "symfony/framework-bundle": "6.4.*",</del>
 <ins>+   "symfony/framework-bundle": "7.4.*",</ins>
 <del>-   "symfony/messenger": "6.4.*"</del>
