@@ -85,6 +85,8 @@ a:hover { color: var(--vert); text-decoration-thickness: 3px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .bouton { background: var(--encre); color: #fff; padding: 17px 26px; font-weight: 600; text-decoration: none; }
 .bouton:hover { color: var(--ocre); }
+.rappel { margin-top: 36px; }
+.rappel p { flex: 1 1 100%; font-size: 21px; font-weight: 600; }
 .lien { font-weight: 600; padding-block: 14px; overflow-wrap: anywhere; }
 
 /* Deux entrées */
@@ -216,8 +218,8 @@ a:hover { color: var(--vert); text-decoration-thickness: 3px; }
 .contact p { font-size: 21px; max-width: 34em; text-wrap: balance; }
 .pied { background: var(--encre); color: var(--sur-vert); font-size: 16px; }
 .pied .large { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-block: 32px; }
-.pied ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.pied a { display: inline-block; padding-block: 6px; }
+.pied ul { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.pied a { display: inline-block; padding-block: 10px; }
 
 /* Téléphone : tout est centré, sauf ce qui se lit en lignes ou en deux colonnes */
 @media (max-width: 699px) {
