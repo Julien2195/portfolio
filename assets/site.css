@@ -64,15 +64,15 @@ a:hover { color: var(--vert); text-decoration-thickness: 3px; }
 .haut .deux { margin-top: 32px; align-items: flex-end; }
 .haut .deux > .intro { flex: 1 1 520px; }
 .haut .deux > .actions { flex: 0 1 auto; }
-.accueil { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px clamp(24px, 5vw, 80px); padding-top: clamp(20px, 4vw, 56px); }
+.accueil { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px clamp(24px, 4.6vw, 64px); padding-top: clamp(20px, 4vw, 56px); }
 .accueil > div { flex: 1 1 560px; min-width: 0; display: grid; gap: 26px; padding-bottom: clamp(20px, 6vw, 88px); }
-.accueil h1 { font-size: clamp(44px, 7.1vw, 104px); line-height: .95; }
-.accueil img { flex: 0 1 430px; min-width: 260px; width: 100%; max-width: 430px; aspect-ratio: 43 / 52; object-fit: cover; }
+.accueil h1 { font-size: clamp(44px, 6.9vw, 100px); line-height: .95; }
+.accueil img { flex: 0 1 auto; width: 250px; height: auto; margin-bottom: 40px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
 
 @media (min-width: 700px) {
-  .accueil { flex-wrap: nowrap; }
-  .accueil > div { flex: 1 1 0; }
-  .accueil img { flex: 0 1 36%; }
+  .accueil { flex-wrap: nowrap; align-items: stretch; padding-bottom: clamp(20px, 6vw, 88px); }
+  .accueil > div { flex: 1 1 0; padding-bottom: 0; align-content: space-between; }
+  .accueil img { flex: 0 1 36%; width: 100%; min-width: 0; max-width: 430px; margin-bottom: 0; align-self: center; }
 }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
