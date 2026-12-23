@@ -36,7 +36,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" />
-<link rel="stylesheet" href="/assets/site.css?v=5" />
+<link rel="stylesheet" href="/assets/site.css?v=6" />
 
 <script type="application/ld+json">
 {
@@ -233,24 +233,24 @@
 
     <header class="head">
       <p class="kicker">Montée de version Symfony</p>
-      <h1>Migrer de Symfony 6.4 à 7.4 LTS</h1>
+      <h1>Migrer de Symfony&nbsp;6.4 à&nbsp;7.4 LTS</h1>
       <p class="lede">
-        Symfony 6.4 ne recevra plus de correctifs de sécurité après novembre 2027.
-        Voici le calendrier des versions, la version à viser et la méthode que
+        Symfony&nbsp;6.4 ne recevra plus de correctifs de sécurité après novembre 2027.
+        Voici le calendrier des versions, la version à&nbsp;viser et la méthode que
         j'applique pour migrer une application en production sans la casser.
       </p>
     </header>
 
     <div class="key">
-      <p><strong>En bref :</strong> visez Symfony 7.4 LTS, maintenu jusqu'en novembre 2029.
-      Mettez d'abord votre application à jour en 6.4, supprimez toutes les dépréciations,
+      <p><strong>En bref&nbsp;:</strong> visez Symfony&nbsp;7.4 LTS, maintenu jusqu'en novembre 2029.
+      Mettez d'abord votre application à&nbsp;jour en 6.4, supprimez toutes les dépréciations,
       puis changez de version majeure. Le travail se fait avant le changement de version, pas pendant.</p>
     </div>
 
     <article>
       <h2 id="calendrier">Le calendrier des versions</h2>
       <p>
-        Symfony publie une version LTS (support à long terme) tous les deux ans, en novembre.
+        Symfony publie une version LTS (support à&nbsp;long terme) tous les deux ans, en novembre.
         Une LTS reçoit des corrections de bugs pendant trois ans et des correctifs de sécurité
         pendant quatre ans. Les versions intermédiaires ne sont maintenues que huit mois.
       </p>
@@ -262,7 +262,7 @@
           <tbody>
             <tr><td class="num">6.4</td><td>LTS</td><td class="num">novembre 2026</td><td class="num">novembre 2027</td></tr>
             <tr class="focus"><td class="num">7.4</td><td>LTS</td><td class="num">novembre 2028</td><td class="num">novembre 2029</td></tr>
-            <tr><td class="num">8.x</td><td>Intermédiaire</td><td colspan="2">environ huit mois par version, puis passage à la suivante</td></tr>
+            <tr><td class="num">8.x</td><td>Intermédiaire</td><td colspan="2">environ huit mois par version, puis passage à&nbsp;la suivante</td></tr>
           </tbody>
         </table>
       </div>
@@ -271,23 +271,23 @@
       </p>
       <p>
         Concrètement, si votre application tourne en 6.4, elle ne recevra plus de corrections
-        de bugs à partir de novembre 2026, et plus de correctifs de sécurité un an plus tard. C'est le bon
-        moment pour planifier la migration : assez tôt pour la mener sans urgence, et sur une base
+        de bugs à&nbsp;partir de novembre 2026, et plus de correctifs de sécurité un an plus tard. C'est le bon
+        moment pour planifier la migration&nbsp;: assez tôt pour la mener sans urgence, et sur une base
         encore maintenue.
       </p>
 
-      <h2 id="quelle-version">7.4 LTS ou Symfony 8 ?</h2>
+      <h2 id="quelle-version">7.4 LTS ou Symfony&nbsp;8&nbsp;?</h2>
       <p>
-        Symfony 7.4 et 8.0 sont sorties en même temps, avec les mêmes fonctionnalités. La différence :
-        la 8.0 retire tout ce que la 7.4 déclare obsolète, et elle exige PHP 8.4.
+        Symfony&nbsp;7.4 et 8.0 sont sorties en même temps, avec les mêmes fonctionnalités. La différence&nbsp;:
+        la 8.0 retire tout ce que la 7.4 déclare obsolète, et elle exige PHP&nbsp;8.4.
       </p>
       <ul>
-        <li><strong>Symfony 7.4 LTS</strong> convient à une application métier qui doit rester stable : une migration maintenant, puis plus de changement de version majeure avant 2029.</li>
-        <li><strong>Symfony 8.x</strong> convient à une équipe qui met à jour ses dépendances en continu et veut les dernières fonctionnalités. Il faut alors suivre une nouvelle version tous les six mois.</li>
+        <li><strong>Symfony&nbsp;7.4 LTS</strong> convient à&nbsp;une application métier qui doit rester stable&nbsp;: une migration maintenant, puis plus de changement de version majeure avant 2029.</li>
+        <li><strong>Symfony&nbsp;8.x</strong> convient à&nbsp;une équipe qui met à&nbsp;jour ses dépendances en continu et veut les dernières fonctionnalités. Il faut alors suivre une nouvelle version tous les six mois.</li>
       </ul>
       <p>
         Dans la plupart des cas, je recommande la 7.4. Et une application propre en 7.4, sans
-        dépréciation, sera ensuite simple à passer en 8.
+        dépréciation, sera ensuite simple à&nbsp;passer en 8.
       </p>
 
       <h2 id="methode">La méthode en cinq étapes</h2>
@@ -295,9 +295,9 @@
         <li>
           <h3>Faire l'état des lieux</h3>
           <p>
-            Lister les dépendances et leur compatibilité avec Symfony 7, vérifier la version de PHP
-            (Symfony 7 demande au moins PHP 8.2), et mesurer la couverture de tests.
-            Deux commandes donnent une première vue :
+            Lister les dépendances et leur compatibilité avec Symfony&nbsp;7, vérifier la version de PHP
+            (Symfony&nbsp;7 demande au moins PHP&nbsp;8.2), et mesurer la couverture de tests.
+            Deux commandes donnent une première vue&nbsp;:
           </p>
 <pre><code>composer outdated "symfony/*"
 composer why-not symfony/framework-bundle 7.4</code></pre>
@@ -306,9 +306,9 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
         <li>
           <h3>Poser des tests sur ce qui marche</h3>
           <p>
-            Avant de toucher au code, il faut un filet. Pas besoin d'une couverture complète :
+            Avant de toucher au code, il faut un filet. Pas besoin d'une couverture complète&nbsp;:
             des tests fonctionnels sur les parcours critiques (connexion, paiement, API exposées)
-            suffisent à détecter une régression.
+            suffisent à&nbsp;détecter une régression.
           </p>
         </li>
         <li>
@@ -324,7 +324,7 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
           <h3>Changer de version majeure</h3>
           <p>
             Une fois le journal des dépréciations vide, on passe les contraintes Composer en
-            <code>7.4.*</code>, on met à jour les recettes Flex avec <code>composer recipes:update</code>,
+            <code>7.4.*</code>, on met à&nbsp;jour les recettes Flex avec <code>composer recipes:update</code>,
             puis on relance toute la suite de tests.
           </p>
         </li>
@@ -341,79 +341,79 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
       <h2 id="pieges">Ce qui bloque le plus souvent</h2>
       <h3>Les bundles tiers</h3>
       <p>
-        Un bundle abandonné, qui ne déclare pas la compatibilité avec Symfony 7, bloque toute la migration.
+        Un bundle abandonné, qui ne déclare pas la compatibilité avec Symfony&nbsp;7, bloque toute la migration.
         Il faut alors trouver une version maintenue, un équivalent, ou remplacer le bundle par du code maison.
         C'est souvent ce point qui fait varier le plus l'estimation.
       </p>
       <h3>Les annotations</h3>
       <p>
-        Symfony 7 ne lit plus les annotations (<code>@Route</code>, contraintes de validation, groupes
+        Symfony&nbsp;7 ne lit plus les annotations (<code>@Route</code>, contraintes de validation, groupes
         de sérialisation), et Doctrine ORM 3 les abandonne aussi pour le mapping des entités.
-        Il faut les convertir en attributs PHP 8. Rector le fait en grande partie, mais la configuration
+        Il faut les convertir en attributs PHP&nbsp;8. Rector le fait en grande partie, mais la configuration
         des routes et du mapping doit suivre.
       </p>
       <h3>Les tests qui dépendent des détails internes</h3>
       <p>
         Des tests qui simulent le client HTTP ou le conteneur de services en s'appuyant sur des classes
-        internes cassent à chaque version. Mieux vaut les réécrire une fois pour qu'ils passent par les
+        internes cassent à&nbsp;chaque version. Mieux vaut les réécrire une fois pour qu'ils passent par les
         interfaces publiques.
       </p>
       <h3>La version de PHP</h3>
       <p>
-        Passer de PHP 8.1 à 8.2 ou plus impose parfois de mettre à jour l'image Docker, la configuration
-        de l'hébergement et la CI en même temps. À prévoir dans le plan, pas à découvrir le jour du déploiement.
+        Passer de PHP&nbsp;8.1 à&nbsp;8.2 ou plus impose parfois de mettre à&nbsp;jour l'image Docker, la configuration
+        de l'hébergement et la CI en même temps. À&nbsp;prévoir dans le plan, pas à&nbsp;découvrir le jour du déploiement.
       </p>
 
-      <h2 id="retour">Retour d'expérience : un service de paiement</h2>
+      <h2 id="retour">Retour d'expérience&nbsp;: un service de paiement</h2>
       <div class="story">
-        <h3>Symfony 6.4 LTS vers 7.4 LTS</h3>
+        <h3>Symfony&nbsp;6.4 LTS vers 7.4 LTS</h3>
         <p>
-          J'ai migré un service Symfony de paiement en ligne de la 6.4 à la 7.4. Le travail a porté sur
-          la mise à jour des dépendances, la configuration des routes (passage des annotations aux attributs)
+          J'ai migré un service Symfony de paiement en ligne de la 6.4 à&nbsp;la 7.4. Le travail a porté sur
+          la mise à&nbsp;jour des dépendances, la configuration des routes (passage des annotations aux attributs)
           et le remplacement du code déprécié dans les résolveurs de paramètres.
         </p>
         <p>
-          Le point le plus coûteux a été les tests fonctionnels : ils simulaient les appels HTTP sortants
+          Le point le plus coûteux a été les tests fonctionnels&nbsp;: ils simulaient les appels HTTP sortants
           d'une manière liée aux détails internes du client. Je les ai réécrits autour d'un mock qui
-          ne dépend plus de ces détails, pour que la prochaine montée de version ne les casse pas à nouveau.
+          ne dépend plus de ces détails, pour que la prochaine montée de version ne les casse pas à&nbsp;nouveau.
         </p>
       </div>
 
       <h2 id="offre">Ce que je propose</h2>
-      <p>Deux temps, chacun au forfait :</p>
+      <p>Deux temps, chacun au forfait&nbsp;:</p>
       <ol>
-        <li><strong>Un audit</strong> de votre application : dépendances bloquantes, volume de dépréciations, couverture de tests, version de PHP. Vous recevez un plan de migration découpé en lots, avec un prix et une durée pour chacun. Ce plan reste utilisable même si vous menez la migration en interne.</li>
+        <li><strong>Un audit</strong> de votre application&nbsp;: dépendances bloquantes, volume de dépréciations, couverture de tests, version de PHP. Vous recevez un plan de migration découpé en lots, avec un prix et une durée pour chacun. Ce plan reste utilisable même si vous menez la migration en interne.</li>
         <li><strong>La migration</strong>, lot par lot, avec les tests qui la sécurisent et une documentation des changements pour votre équipe.</li>
       </ol>
       <p>
-        Je travaille à distance, partout en France, en direct ou en sous-traitance pour une agence ou une ESN.
+        Je travaille à&nbsp;distance, partout en France, en direct ou en sous-traitance pour une agence ou une ESN.
       </p>
 
       <h2 id="faq">Questions fréquentes</h2>
       <div class="faq">
         <details>
-          <summary>Quand Symfony 6.4 arrive-t-il en fin de support ?</summary>
-          <p>Symfony 6.4 LTS reçoit des corrections de bugs jusqu'en novembre 2026 et des correctifs de sécurité jusqu'en novembre 2027. Après cette date, plus aucune faille découverte ne sera corrigée.</p>
+          <summary>Quand Symfony&nbsp;6.4 arrive-t-il en fin de support&nbsp;?</summary>
+          <p>Symfony&nbsp;6.4 LTS reçoit des corrections de bugs jusqu'en novembre 2026 et des correctifs de sécurité jusqu'en novembre 2027. Après cette date, plus aucune faille découverte ne sera corrigée.</p>
         </details>
         <details>
-          <summary>Faut-il passer en Symfony 7.4 ou en Symfony 8 ?</summary>
-          <p>Pour une application en production qui doit rester stable, Symfony 7.4 LTS est le choix le plus sûr : correctifs de sécurité jusqu'en novembre 2029. Les versions 8.x sont maintenues quelques mois chacune et demandent des mises à jour plus fréquentes, ainsi que PHP 8.4.</p>
+          <summary>Faut-il passer en Symfony&nbsp;7.4 ou en Symfony&nbsp;8&nbsp;?</summary>
+          <p>Pour une application en production qui doit rester stable, Symfony&nbsp;7.4 LTS est le choix le plus sûr&nbsp;: correctifs de sécurité jusqu'en novembre 2029. Les versions 8.x sont maintenues quelques mois chacune et demandent des mises à&nbsp;jour plus fréquentes, ainsi que PHP&nbsp;8.4.</p>
         </details>
         <details>
-          <summary>Peut-on migrer directement de Symfony 5.4 à 7.4 ?</summary>
-          <p>Pas en un seul saut. On passe par la dernière version de chaque version majeure : 5.4, puis 6.4, puis 7.4, en corrigeant les dépréciations à chaque étape.</p>
+          <summary>Peut-on migrer directement de Symfony&nbsp;5.4 à&nbsp;7.4&nbsp;?</summary>
+          <p>Pas en un seul saut. On passe par la dernière version de chaque version majeure&nbsp;: 5.4, puis 6.4, puis 7.4, en corrigeant les dépréciations à&nbsp;chaque étape.</p>
         </details>
         <details>
-          <summary>Combien de temps prend une migration de Symfony 6.4 à 7.4 ?</summary>
-          <p>Cela dépend surtout du nombre de dépréciations, des bundles tiers utilisés et de la couverture de tests. Un audit d'une à deux journées permet de donner une estimation ferme, lot par lot.</p>
+          <summary>Combien de temps prend une migration de Symfony&nbsp;6.4 à&nbsp;7.4&nbsp;?</summary>
+          <p>Cela dépend surtout du nombre de dépréciations, des bundles tiers utilisés et de la couverture de tests. Un audit d'une à&nbsp;deux journées permet de donner une estimation ferme, lot par lot.</p>
         </details>
       </div>
 
       <section class="cta" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Votre application est en Symfony 6.4 ou plus ancien ?</h2>
+        <h2 id="contact-title">Votre application est en Symfony&nbsp;6.4 ou plus ancien&nbsp;?</h2>
         <p>
           Envoyez-moi la version de Symfony et de PHP, et le contenu de votre <code>composer.json</code>
-          si vous pouvez le partager. Je vous dis sous 24 h ouvrées ce que la migration implique.
+          si vous pouvez le partager. Je vous dis sous 24&nbsp;h ouvrées ce que la migration implique.
         </p>
         <div class="actions">
           <a class="btn btn-primary" data-umami-event="contact-migration" href="mailto:julien@julienlemaitre.fr?subject=Mont%C3%A9e%20de%20version%20Symfony">Écrire un email</a>
@@ -422,8 +422,8 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
       </section>
 
       <p class="sources">
-        Source du calendrier : <a href="https://symfony.com/releases" target="_blank" rel="noopener">symfony.com/releases</a>.
-        Page mise à jour le 2 octobre 2026.
+        Source du calendrier&nbsp;: <a href="https://symfony.com/releases" target="_blank" rel="noopener">symfony.com/releases</a>.
+        Page mise à&nbsp;jour le 2&nbsp;octobre 2026.
       </p>
     </article>
   </div>
@@ -431,9 +431,9 @@ composer why-not symfony/framework-bundle 7.4</code></pre>
 
 <footer class="pied">
 <div class="large">
-<p>Julien Lemaitre, développeur web et applications.<br>Saint-Saturnin-lès-Apt, Vaucluse. SIREN 990 293 003.</p>
+<p>Julien Lemaitre, développeur web et applications.<br>Saint-Saturnin-lès-Apt, Vaucluse. SIREN&nbsp;990&nbsp;293&nbsp;003.</p>
 <ul>
-<li><a href="/montee-de-version-symfony">Migrer vers Symfony 7.4</a></li>
+<li><a href="/montee-de-version-symfony">Migrer vers Symfony&nbsp;7.4</a></li>
 <li><a href="/blog">Blog</a></li>
 <li><a href="https://www.google.com/maps?cid=1825146006568391071" target="_blank" rel="noopener" data-umami-event="fiche-google-footer">Fiche Google</a></li>
 <li><a href="https://www.linkedin.com/in/julienltm" target="_blank" rel="noopener" data-umami-event="linkedin-footer">LinkedIn</a></li>
