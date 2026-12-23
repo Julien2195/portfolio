@@ -69,6 +69,12 @@ a:hover { color: var(--vert); text-decoration-thickness: 3px; }
 .accueil h1 { font-size: clamp(44px, 7.1vw, 104px); line-height: .95; }
 .accueil img { flex: 0 1 430px; min-width: 260px; width: 100%; max-width: 430px; aspect-ratio: 43 / 52; object-fit: cover; }
 
+@media (min-width: 700px) {
+  .accueil { flex-wrap: nowrap; }
+  .accueil > div { flex: 1 1 0; }
+  .accueil img { flex: 0 1 36%; }
+}
+
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .bouton { background: var(--encre); color: #fff; padding: 17px 26px; font-weight: 600; text-decoration: none; }
 .bouton:hover { color: var(--ocre); }
