@@ -109,15 +109,24 @@ a:hover { color: var(--vert); text-decoration-thickness: 3px; }
 .choix label:hover { background: var(--calcaire); }
 #m1:checked ~ .choix [for=m1], #m2:checked ~ .choix [for=m2], #m3:checked ~ .choix [for=m3] { background: var(--ocre); }
 #m1:focus-visible ~ .choix [for=m1], #m2:focus-visible ~ .choix [for=m2], #m3:focus-visible ~ .choix [for=m3] { outline: 3px solid var(--encre); outline-offset: 3px; }
-.cas { display: none; margin-top: 24px; border: 2px solid var(--encre); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.cas { display: none; margin-top: 24px; border: 2px solid var(--encre); }
 #m1:checked ~ .c1, #m2:checked ~ .c2, #m3:checked ~ .c3 { display: grid; }
-.cas > div { padding: clamp(22px, 3vw, 44px); min-width: 0; }
-.cas > div:first-child { background: var(--calcaire); }
+.cas > div { position: relative; padding: clamp(30px, 3vw, 44px) clamp(22px, 3vw, 44px); min-width: 0; }
+.cas > div:first-child { padding-bottom: 46px; background: var(--calcaire); }
+.cas > div + div::before { content: "→"; position: absolute; top: 0; left: 50%; display: grid; place-items: center; width: 52px; height: 52px; background: var(--ocre); border: 2px solid var(--encre); font-size: 26px; font-weight: 700; transform: translate(-50%, -50%) rotate(90deg); }
+.cas > div + div { border-top: 2px solid var(--encre); }
 .cas h3 { font-size: 24px; margin-bottom: 18px; }
+.cas h3 small { display: block; margin-bottom: 4px; font: 400 18px/1.4 Archivo, sans-serif; letter-spacing: 0; }
+@media (min-width: 900px) {
+  .cas { grid-template-columns: 1fr 1fr; }
+  .cas > div + div { border-top: 0; border-left: 2px solid var(--encre); padding-left: clamp(44px, 4.4vw, 64px); }
+  .cas > div:first-child { padding-right: clamp(44px, 4.4vw, 64px); }
+  .cas > div + div::before { top: 50%; left: -1px; transform: translate(-50%, -50%); }
+}
 .cas p { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.6; }
 .cas mark { background: var(--ocre); color: inherit; padding: .05em .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cas dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding-block: 12px; border-top: 1px solid var(--encre); font-size: 19px; }
-.cas dd { font-weight: 600; }
+.cas dd { margin-left: auto; font-weight: 600; text-align: right; }
 
 /* Lignes de prix et listes */
 .lignes { margin-top: 36px; }
