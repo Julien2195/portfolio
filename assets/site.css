@@ -75,6 +75,12 @@ a:hover { color: var(--vert); text-decoration-thickness: 3px; }
   .accueil img { flex: 0 1 36%; width: 100%; min-width: 0; max-width: 430px; margin-bottom: 0; align-self: center; }
 }
 
+/* Sur ordinateur, l'ocre remplit le premier écran */
+@media (min-width: 960px) and (orientation: landscape) {
+  .ocre:has(.accueil) { display: grid; grid-template-rows: auto 1fr; min-height: min(100vh, 1400px); min-height: min(100svh, 1400px); }
+  .accueil { align-self: center; }
+}
+
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .bouton { background: var(--encre); color: #fff; padding: 17px 26px; font-weight: 600; text-decoration: none; }
 .bouton:hover { color: var(--ocre); }
