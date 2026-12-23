@@ -8,8 +8,9 @@
     { "source": "/portfolio.html", "destination": "/", "permanent": true },
     { "source": "/portfolio", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/cas", "destination": "/#cas", "permanent": false },
-    { "source": "/cas/", "destination": "/#cas", "permanent": false }
+    { "source": "/cas", "destination": "/automatisation-pme-luberon", "permanent": false },
+    { "source": "/cas/", "destination": "/automatisation-pme-luberon", "permanent": false },
+    { "source": "/ia-pme-luberon", "destination": "/automatisation-pme-luberon", "permanent": true }
   ],
   "headers": [
     {

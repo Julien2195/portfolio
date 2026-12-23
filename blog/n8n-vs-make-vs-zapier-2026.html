@@ -8,11 +8,11 @@
 <meta name="description" content="n8n, Make ou Zapier en 2026 : comparatif des coûts, de la courbe d'apprentissage et des limites réelles, pour choisir sans se tromper." />
 <meta name="author" content="Julien Lemaitre" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="theme-color" content="#faf8f5" />
+<meta name="theme-color" content="#edb13a" />
 
 <link rel="canonical" href="https://julienlemaitre.fr/blog/n8n-vs-make-vs-zapier-2026" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 
 <meta property="og:type" content="article" />
 <meta property="og:locale" content="fr_FR" />
@@ -20,7 +20,7 @@
 <meta property="og:title" content="n8n vs Make vs Zapier en 2026 : lequel choisir pour une PME" />
 <meta property="og:description" content="Comparatif complet 2026 — forces, faiblesses, tarifs réels et recommandations par profil d'entreprise. Par un freelance qui utilise les trois." />
 <meta property="og:url" content="https://julienlemaitre.fr/blog/n8n-vs-make-vs-zapier-2026" />
-<meta property="og:image" content="https://julienlemaitre.fr/assets/og-image.png" />
+<meta property="og:image" content="https://julienlemaitre.fr/assets/og-2027.png" />
 <meta property="article:author" content="Julien Lemaitre" />
 <meta property="article:published_time" content="2026-05-20" />
 <meta property="article:modified_time" content="2026-05-20" />
@@ -33,12 +33,13 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="n8n vs Make vs Zapier en 2026 : lequel choisir pour une PME" />
 <meta name="twitter:description" content="Comparatif complet 2026 — forces, faiblesses, tarifs réels et recommandations par profil d'entreprise." />
-<meta name="twitter:image" content="https://julienlemaitre.fr/assets/og-image.png" />
+<meta name="twitter:image" content="https://julienlemaitre.fr/assets/og-2027.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/article.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" />
+<link rel="stylesheet" href="/assets/site.css?v=1" />
+<link rel="stylesheet" href="/assets/article.css?v=2" />
 
 <script type="application/ld+json">
 {
@@ -57,7 +58,7 @@
       "headline": "n8n vs Make vs Zapier en 2026 : lequel choisir pour une PME",
       "alternativeHeadline": "Comparatif des trois plateformes d'automatisation no-code en 2026",
       "description": "Comparatif complet n8n vs Make vs Zapier en 2026 — forces, faiblesses, tarifs réels et recommandations par profil d'entreprise.",
-      "image": "https://julienlemaitre.fr/assets/og-image.png",
+      "image": "https://julienlemaitre.fr/assets/og-2027.png",
       "author": {"@type": "Person", "name": "Julien Lemaitre", "url": "https://julienlemaitre.fr/"},
       "publisher": {"@type": "Person", "name": "Julien Lemaitre", "url": "https://julienlemaitre.fr/"},
       "datePublished": "2026-05-20",
@@ -148,15 +149,13 @@
     color: var(--fg);
     font-weight: 500;
     font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 14px;
   }
   .compare-table th:first-child { width: 28%; }
   .compare-table td { color: var(--fg-muted); vertical-align: top; }
   .compare-table td:first-child { color: var(--fg); font-weight: 500; }
   .compare-table tr:last-child td { border-bottom: none; }
-  .compare-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; background: var(--bg-elev); }
+  .compare-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 0; background: var(--bg-elev); }
   .badge-good { color: #1a7f4f; font-family: var(--mono); font-size: 13px; }
   .badge-bad { color: #d97a7a; font-family: var(--mono); font-size: 13px; }
   .badge-mid { color: #b8a85c; font-family: var(--mono); font-size: 13px; }
@@ -167,7 +166,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border-soft);
     border-left: 3px solid var(--accent);
-    border-radius: 0 8px 8px 0;
+    border-radius: 0;
   }
   .profile h3 {
     margin: 0 0 12px;
@@ -178,10 +177,8 @@
   .profile p:last-child { margin-bottom: 0; }
   .profile .verdict {
     font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
+    font-size: 14px;
     color: var(--accent);
-    text-transform: uppercase;
     margin-bottom: 8px;
     display: block;
   }
@@ -190,24 +187,25 @@
 </head>
 <body>
 
-<nav class="top" aria-label="Fil d'Ariane">
-  <div class="container">
-    <a href="/" class="brand">Julien Lemaitre</a>
-    <span class="crumb">
-      <a href="/">Accueil</a>
-      <span class="sep">/</span>
-      <a href="/blog">Blog</a>
-      <span class="sep">/</span>
-      n8n vs Make vs Zapier
-    </span>
-  </div>
-</nav>
+<div class="ocre">
+<header class="large entete">
+<a class="marque" href="/">Julien Lemaitre</a>
+<nav aria-label="Navigation principale"><ul class="menu">
+<li><a href="/creation-site-internet-luberon">Sites internet</a></li>
+<li><a href="/automatisation-pme-luberon">Automatisation</a></li>
+<li><a href="/automatisation-pme-luberon#atelier">Ateliers IA</a></li>
+<li><a href="/developpeur-symfony-freelance">Équipes techniques</a></li>
+<li><a href="/#realisations">Réalisations</a></li>
+</ul></nav>
+</header>
+</div>
 
 <article class="case-page">
   <div class="container has-toc">
     <div class="article-main">
 
-    <header class="head">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/blog">Blog</a> / n8n vs Make vs Zapier</nav>
+<header class="head">
       <p class="eyebrow">Comparatif · Automatisation no-code</p>
       <h1>n8n vs Make vs Zapier en 2026 : lequel choisir pour une PME</h1>
       <p class="lede">
@@ -561,7 +559,7 @@
         contexte du client.
       </p>
       <p>
-        Si tu hésites encore, le diagnostic process à 250 € HT que je propose sert exactement à
+        Si tu hésites encore, le bilan que je propose (dès 800 € HT, déduit de la suite) sert exactement à
         ça : on regarde ton existant, tes volumes, ton équipe, ton budget, et on choisit ensemble
         sans dogmatisme.
       </p>
@@ -667,7 +665,7 @@
 
     <aside class="cta-block">
       <h2>Encore hésitant entre n8n, Make et Zapier ?</h2>
-      <p>Diagnostic de 250 € HT — on regarde ton existant, tes volumes, ton équipe et on choisit ensemble. Sans dogmatisme.</p>
+      <p>Un bilan dès 800 € HT, déduit de la suite. On regarde ton existant, tes volumes, ton équipe et on choisit ensemble.</p>
       <div class="actions">
         <a class="btn btn-primary" data-umami-event="contact-cta" href="mailto:julien@julienlemaitre.fr?subject=Diagnostic%20process%20-%20Choix%20outil%20automatisation">
           Demander un diagnostic
@@ -697,11 +695,16 @@
   </div>
 </article>
 
-<footer>
-  <div class="container">
-    <span>© 2026 Julien Lemaitre · SIREN 990 293 003 · <a href="/mentions-legales">Mentions légales</a></span>
-    <span><a href="mailto:julien@julienlemaitre.fr" data-umami-event="mail-footer">julien@julienlemaitre.fr</a> · <a href="tel:+33620531046" data-umami-event="phone-footer">06 20 53 10 46</a> · <a href="https://www.linkedin.com/in/julienltm" data-umami-event="linkedin-footer" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://malt.fr/profile/julienlemaitre" data-umami-event="malt-footer" target="_blank" rel="noopener">Malt ↗</a></span>
-  </div>
+<footer class="pied">
+<div class="large">
+<p>Julien Lemaitre, développeur web et applications.<br>Saint-Saturnin-lès-Apt, Vaucluse. SIREN 990 293 003.</p>
+<ul>
+<li><a href="/montee-de-version-symfony">Migrer vers Symfony 7.4</a></li>
+<li><a href="/blog">Blog</a></li>
+<li><a href="https://www.linkedin.com/in/julienltm" target="_blank" rel="noopener" data-umami-event="linkedin-footer">LinkedIn</a></li>
+<li><a href="/mentions-legales">Mentions légales</a></li>
+</ul>
+</div>
 </footer>
 
 <script src="/assets/toc.js" defer></script>
