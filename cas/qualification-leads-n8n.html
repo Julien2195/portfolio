@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" />
-<link rel="stylesheet" href="/assets/site.css?v=5" />
+<link rel="stylesheet" href="/assets/site.css?v=6" />
 <link rel="stylesheet" href="/assets/article.css?v=2" />
 
 <script type="application/ld+json">
@@ -120,7 +120,7 @@
       <p class="lede">
         Un workflow n8n complet pour transformer un formulaire de contact bruyant en un flux de
         leads enrichis, scorés et routés automatiquement vers le bon commercial — avec un garde-fou
-        humain à chaque étape critique.
+        humain à&nbsp;chaque étape critique.
       </p>
       <div class="meta-row">
         <span class="chip">n8n</span>
@@ -129,7 +129,7 @@
         <span class="chip">Claude Sonnet 4.5</span>
         <span class="chip">Pipedrive</span>
         <span class="chip">Slack</span>
-        <span class="chip">~5 jours</span>
+        <span class="chip">~5&nbsp;jours</span>
       </div>
     </header>
 
@@ -144,37 +144,37 @@
 
       <h2>Le problème</h2>
       <p>
-        Vous recevez 100 à 500 leads par mois via votre site Webflow. Sur le papier, c'est une bonne nouvelle.
+        Vous recevez 100 à&nbsp;500 leads par mois via votre site Webflow. Sur le papier, c'est une bonne nouvelle.
         En réalité, votre équipe commerciale passe 30% de son temps à <strong>trier les leads
-        sérieux des touristes</strong> : étudiants qui veulent un devis pour un projet d'école, concurrents
+        sérieux des touristes</strong>&nbsp;: étudiants qui veulent un devis pour un projet d'école, concurrents
         qui font de la veille, leads incomplets, doublons, faux emails.
       </p>
       <p>
-        Pendant ce temps, les leads vraiment chauds — ceux qui correspondent à votre ICP et qui sont prêts
-        à acheter — attendent 24, 48, parfois 72 heures avant d'être rappelés. Au-delà de 5 minutes après
-        soumission, le taux de réponse chute de plus de 80%. Le coût d'un commercial qui qualifie à la
+        Pendant ce temps, les leads vraiment chauds — ceux qui correspondent à&nbsp;votre ICP et qui sont prêts
+        à&nbsp;acheter — attendent 24, 48, parfois 72&nbsp;heures avant d'être rappelés. Au-delà de 5&nbsp;minutes après
+        soumission, le taux de réponse chute de plus de 80%. Le coût d'un commercial qui qualifie à&nbsp;la
         main est élevé, et le coût des leads perdus parce qu'on les a rappelés trop tard est invisible
         mais souvent supérieur.
       </p>
 
       <blockquote>
-        Le tri manuel des leads n'est pas un problème de productivité. C'est un problème de revenu :
-        les bons leads partent à la concurrence pendant qu'on trie les mauvais.
+        Le tri manuel des leads n'est pas un problème de productivité. C'est un problème de revenu&nbsp;:
+        les bons leads partent à&nbsp;la concurrence pendant qu'on trie les mauvais.
       </blockquote>
 
       <h2>L'architecture en 6 étapes</h2>
       <p>
         Le workflow n8n agit comme un <strong>orchestrateur central</strong> entre votre formulaire, des API
         d'enrichissement, un modèle d'IA pour le scoring, et votre CRM. Voici les 6 étapes, dans l'ordre
-        d'exécution :
+        d'exécution&nbsp;:
       </p>
 
       <div class="steps" role="list">
         <div class="step" data-step="01" role="listitem">
           <h3>Capture et normalisation</h3>
           <p>
-            Le formulaire Webflow déclenche un <strong>webhook n8n</strong> à chaque soumission. La première
-            étape nettoie les données : trim des espaces, normalisation des emails en minuscules, validation
+            Le formulaire Webflow déclenche un <strong>webhook n8n</strong> à&nbsp;chaque soumission. La première
+            étape nettoie les données&nbsp;: trim des espaces, normalisation des emails en minuscules, validation
             du format téléphone, détection des champs vides ou aberrants.
           </p>
           <p>
@@ -187,8 +187,8 @@
         <div class="step" data-step="02" role="listitem">
           <h3>Enrichissement Hunter.io</h3>
           <p>
-            À partir de l'email, on récupère le <strong>domaine professionnel</strong>, et via Hunter.io on
-            enrichit avec : taille de l'entreprise, secteur d'activité, technologies détectées sur le site,
+            À&nbsp;partir de l'email, on récupère le <strong>domaine professionnel</strong>, et via Hunter.io on
+            enrichit avec&nbsp;: taille de l'entreprise, secteur d'activité, technologies détectées sur le site,
             adresse, nom de l'entreprise officiel. Ce sont des données business publiques, conformes RGPD.
           </p>
           <p>
@@ -200,13 +200,13 @@
         <div class="step" data-step="03" role="listitem">
           <h3>Scoring IA avec Claude Sonnet 4.5</h3>
           <p>
-            On envoie à Claude un prompt structuré qui inclut : les données du formulaire, l'enrichissement
+            On envoie à&nbsp;Claude un prompt structuré qui inclut&nbsp;: les données du formulaire, l'enrichissement
             Hunter.io, et surtout <strong>vos critères métier</strong> définis lors du diagnostic. Le modèle
-            renvoie un JSON avec : un score de 0 à 100, une catégorie (chaud / tiède / froid), et 2-3
+            renvoie un JSON avec&nbsp;: un score de 0 à&nbsp;100, une catégorie (chaud / tiède / froid), et 2-3
             phrases de justification.
           </p>
           <p>
-            La justification est cruciale : elle permet au commercial de comprendre le score en un coup
+            La justification est cruciale&nbsp;: elle permet au commercial de comprendre le score en un coup
             d'œil, et de corriger le tir si l'IA se trompe — ce feedback alimente l'ajustement du prompt
             au fil des semaines.
           </p>
@@ -215,14 +215,14 @@
         <div class="step" data-step="04" role="listitem">
           <h3>Routage conditionnel</h3>
           <p>
-            Selon la catégorie attribuée par l'IA, le lead suit un chemin différent :
+            Selon la catégorie attribuée par l'IA, le lead suit un chemin différent&nbsp;:
           </p>
           <p>
-            <strong>Chaud</strong> → création dans Pipedrive avec tag « hot », assignation au commercial
+            <strong>Chaud</strong> → création dans Pipedrive avec tag «&nbsp;hot&nbsp;», assignation au commercial
             disponible (round-robin), notification Slack instantanée avec lien direct vers la fiche.<br>
-            <strong>Tiède</strong> → création dans Pipedrive avec tag « warm », sans notification — le
+            <strong>Tiède</strong> → création dans Pipedrive avec tag «&nbsp;warm&nbsp;», sans notification — le
             commercial le verra dans sa file le matin.<br>
-            <strong>Froid</strong> → archivage dans un tableau de suivi, ajout éventuel à une séquence
+            <strong>Froid</strong> → archivage dans un tableau de suivi, ajout éventuel à&nbsp;une séquence
             de nurturing automatisée plus tard.
           </p>
         </div>
@@ -230,9 +230,9 @@
         <div class="step" data-step="05" role="listitem">
           <h3>Notification commerciale</h3>
           <p>
-            Sur les leads chauds, le commercial reçoit un message Slack avec : nom, entreprise, score,
-            justification IA, et un bouton « Ouvrir dans Pipedrive ». L'idée est de pouvoir
-            <strong>rappeler le prospect en moins de 5 minutes</strong>, ce qui change radicalement les
+            Sur les leads chauds, le commercial reçoit un message Slack avec&nbsp;: nom, entreprise, score,
+            justification IA, et un bouton «&nbsp;Ouvrir dans Pipedrive&nbsp;». L'idée est de pouvoir
+            <strong>rappeler le prospect en moins de 5&nbsp;minutes</strong>, ce qui change radicalement les
             taux de conversion.
           </p>
         </div>
@@ -241,7 +241,7 @@
           <h3>Réponse au formulaire</h3>
           <p>
             Le webhook renvoie une réponse au formulaire pour afficher un message personnalisé selon le
-            statut : « Merci, un commercial vous recontacte dans la journée » pour les chauds, message
+            statut&nbsp;: «&nbsp;Merci, un commercial vous recontacte dans la journée&nbsp;» pour les chauds, message
             standard pour les autres. C'est invisible pour l'utilisateur final mais ça permet de tracer
             de bout en bout dans n8n et de débugger en cas de pépin.
           </p>
@@ -250,13 +250,13 @@
 
       <h2>Pourquoi cette stack et pas une autre</h2>
       <p>
-        Trois questions de stack se posent toujours sur ce type de workflow :
+        Trois questions de stack se posent toujours sur ce type de workflow&nbsp;:
       </p>
       <h3>n8n plutôt que Zapier ou Make</h3>
       <p>
         n8n est <strong>auto-hébergeable</strong>, ce qui permet de garder le contrôle des données (utile
         pour le RGPD) et d'éviter les coûts qui explosent avec le volume. Pour un volume mensuel de leads,
-        c'est typiquement 5 à 10 fois moins cher que Zapier à fonctionnalité équivalente. Make est une bonne
+        c'est typiquement 5 à&nbsp;10 fois moins cher que Zapier à&nbsp;fonctionnalité équivalente. Make est une bonne
         alternative, mais n8n est plus flexible côté logique conditionnelle complexe et appels d'API
         sur-mesure.
       </p>
@@ -275,17 +275,17 @@
 
       <h2>Les garde-fous critiques</h2>
       <p>
-        Un workflow qui « marche » en démo n'est pas un workflow qui tient en production. Trois garde-fous
-        sont systématiquement câblés :
+        Un workflow qui «&nbsp;marche&nbsp;» en démo n'est pas un workflow qui tient en production. Trois garde-fous
+        sont systématiquement câblés&nbsp;:
       </p>
       <ul>
         <li><strong>Idempotence</strong> — si le même lead est soumis deux fois (rechargement de page,
-          double clic), le second passage met à jour la fiche existante au lieu de créer un doublon.
-          La clé d'unicité est l'email normalisé + le timestamp arrondi à la minute.</li>
+          double clic), le second passage met à&nbsp;jour la fiche existante au lieu de créer un doublon.
+          La clé d'unicité est l'email normalisé + le timestamp arrondi à&nbsp;la minute.</li>
         <li><strong>Retry et fallback sur les API tierces</strong> — Hunter.io peut être temporairement
           indisponible. Le workflow retry 3 fois avec backoff, puis continue avec les données du formulaire
-          uniquement plutôt que de planter. Idem pour Claude : si l'IA timeout, le lead est créé en
-          « à qualifier manuellement » plutôt que perdu.</li>
+          uniquement plutôt que de planter. Idem pour Claude&nbsp;: si l'IA timeout, le lead est créé en
+          «&nbsp;à&nbsp;qualifier manuellement&nbsp;» plutôt que perdu.</li>
         <li><strong>Alertes sur erreur critique</strong> — toute exécution en échec déclenche un message
           Slack vers un canal dédié, avec lien direct vers le run n8n. Ça permet de réagir en quelques
           minutes plutôt que de découvrir le problème une semaine après en regardant les leads manquants.</li>
@@ -302,7 +302,7 @@
       <h2>ROI projeté</h2>
       <p>
         Voici une estimation pour une PME qui traite environ 200 leads entrants par mois avec un
-        commercial à temps partiel sur la qualification.
+        commercial à&nbsp;temps partiel sur la qualification.
       </p>
 
       <div class="kpi-grid">
@@ -311,11 +311,11 @@
           <div class="label">de qualification manuelle évitée</div>
         </div>
         <div class="kpi">
-          <div class="value">&lt; 5 min</div>
+          <div class="value">&lt; 5&nbsp;min</div>
           <div class="label">délai moyen de rappel sur les leads chauds</div>
         </div>
         <div class="kpi">
-          <div class="value">~30 €</div>
+          <div class="value">~30&nbsp;€</div>
           <div class="label">coût mensuel des API (Hunter + Claude)</div>
         </div>
       </div>
@@ -323,43 +323,43 @@
       <p>
         Ces chiffres sont des projections plausibles, pas des résultats client garantis. Le vrai gain
         dépend du volume de leads, de la qualité du tri actuel et de la rigueur d'application du
-        nouveau process. La règle de pouce que j'utilise : si la qualification actuelle prend plus de
-        2h par jour à quelqu'un, l'automatisation se rentabilise en moins de 3 mois.
+        nouveau process. La règle de pouce que j'utilise&nbsp;: si la qualification actuelle prend plus de
+        2h par jour à&nbsp;quelqu'un, l'automatisation se rentabilise en moins de 3&nbsp;mois.
       </p>
 
-      <h2>Adaptable à votre stack</h2>
+      <h2>Adaptable à&nbsp;votre stack</h2>
       <p>
-        Le squelette du workflow reste le même quelles que soient les briques :
+        Le squelette du workflow reste le même quelles que soient les briques&nbsp;:
       </p>
       <ul>
-        <li><strong>Source</strong> : Webflow, Typeform, formulaire HubSpot, formulaire WordPress, API
+        <li><strong>Source</strong>&nbsp;: Webflow, Typeform, formulaire HubSpot, formulaire WordPress, API
           directe — tout ce qui peut poster en webhook.</li>
-        <li><strong>Enrichissement</strong> : Hunter.io, Clearbit, Apollo, Dropcontact, ou rien si votre
+        <li><strong>Enrichissement</strong>&nbsp;: Hunter.io, Clearbit, Apollo, Dropcontact, ou rien si votre
           ICP n'en a pas besoin.</li>
-        <li><strong>IA de scoring</strong> : Claude, GPT-4o, Gemini, voire un modèle local si vous voulez
+        <li><strong>IA de scoring</strong>&nbsp;: Claude, GPT-4o, Gemini, voire un modèle local si vous voulez
           garder les données on-premise.</li>
-        <li><strong>CRM</strong> : Pipedrive, HubSpot, Salesforce, Notion CRM, Airtable, ou simplement
+        <li><strong>CRM</strong>&nbsp;: Pipedrive, HubSpot, Salesforce, Notion CRM, Airtable, ou simplement
           un Google Sheet.</li>
-        <li><strong>Notification</strong> : Slack, Microsoft Teams, email, SMS.</li>
+        <li><strong>Notification</strong>&nbsp;: Slack, Microsoft Teams, email, SMS.</li>
       </ul>
       <p>
-        Le bilan de départ (dès 800 € HT, déduit de la suite) sert exactement à ça : identifier les briques qui font sens
-        chez vous avant de partir tête baissée dans une intégration qui ne colle pas à votre existant.
+        Le bilan de départ (dès 800&nbsp;€&nbsp;HT, déduit de la suite) sert exactement à&nbsp;ça&nbsp;: identifier les briques qui font sens
+        chez vous avant de partir tête baissée dans une intégration qui ne colle pas à&nbsp;votre existant.
       </p>
 
       <h2>Questions fréquentes</h2>
 
       <details class="faq">
-        <summary>À partir de combien de leads par mois ce workflow devient rentable ?</summary>
+        <summary>À&nbsp;partir de combien de leads par mois ce workflow devient rentable&nbsp;?</summary>
         <p>
-          Dès 30 à 50 leads entrants par mois, le temps gagné sur la qualification manuelle dépasse le
+          Dès 30 à&nbsp;50 leads entrants par mois, le temps gagné sur la qualification manuelle dépasse le
           coût d'API. En dessous, un tri manuel reste souvent plus simple, sauf si la valeur unitaire
           d'un lead est très élevée (immobilier, B2B haut de gamme, etc.).
         </p>
       </details>
 
       <details class="faq">
-        <summary>Quelle est la fiabilité du scoring IA ?</summary>
+        <summary>Quelle est la fiabilité du scoring IA&nbsp;?</summary>
         <p>
           Le scoring n'est jamais une vérité — c'est un filtre. L'objectif est de hiérarchiser, pas de
           remplacer le commercial. Le score est toujours accompagné des données brutes pour permettre
@@ -370,31 +370,31 @@
       </details>
 
       <details class="faq">
-        <summary>Et le RGPD dans tout ça ?</summary>
+        <summary>Et le RGPD dans tout ça&nbsp;?</summary>
         <p>
           L'enrichissement utilise des données business publiques (domaine, taille d'entreprise). Les
           API tierces (Hunter.io, Claude) sont conformes RGPD avec contrats DPA disponibles. La mention
-          de l'enrichissement automatisé est ajoutée à la politique de confidentialité, et le formulaire
-          de contact mentionne l'usage de traitement automatisé conformément à l'article 22 du RGPD.
+          de l'enrichissement automatisé est ajoutée à&nbsp;la politique de confidentialité, et le formulaire
+          de contact mentionne l'usage de traitement automatisé conformément à&nbsp;l'article 22 du RGPD.
         </p>
       </details>
 
       <details class="faq">
-        <summary>Qui maintient le workflow après la livraison ?</summary>
+        <summary>Qui maintient le workflow après la livraison&nbsp;?</summary>
         <p>
           Votre équipe, avec la documentation et la session de transfert. Si vous préférez, je peux assurer
-          une maintenance préventive en option (mises à jour API, ajustements du prompt de scoring,
-          monitoring) sous forme de forfait trimestriel — à discuter au cas par cas selon la criticité
+          une maintenance préventive en option (mises à&nbsp;jour API, ajustements du prompt de scoring,
+          monitoring) sous forme de forfait trimestriel — à&nbsp;discuter au cas par cas selon la criticité
           du workflow.
         </p>
       </details>
 
       <details class="faq">
-        <summary>Combien de temps pour mettre ça en place ?</summary>
+        <summary>Combien de temps pour mettre ça en place&nbsp;?</summary>
         <p>
-          4 jours pour un workflow simple sans intégration spécifique (2 000 € HT). 8 jours
+          4&nbsp;jours pour un workflow simple sans intégration spécifique (2 000&nbsp;€&nbsp;HT). 8&nbsp;jours
           pour un pack complet avec règles de scoring affinées, intégrations CRM personnalisées et
-          tableau de bord de suivi (4 000 € HT). Toujours précédé d'un bilan (dès 800 € HT, déduit de la suite) pour valider
+          tableau de bord de suivi (4 000&nbsp;€&nbsp;HT). Toujours précédé d'un bilan (dès 800&nbsp;€&nbsp;HT, déduit de la suite) pour valider
           la pertinence et la faisabilité avant de s'engager.
         </p>
       </details>
@@ -418,8 +418,8 @@
     </section>
 
     <aside class="cta-block">
-      <h2>Votre tri de leads ressemble à ça ?</h2>
-      <p>Bilan dès 800 € HT pour savoir si l'automatisation tient debout chez vous, déduit de la mise en place si vous me la confiez.</p>
+      <h2>Votre tri de leads ressemble à&nbsp;ça&nbsp;?</h2>
+      <p>Bilan dès 800&nbsp;€&nbsp;HT pour savoir si l'automatisation tient debout chez vous, déduit de la mise en place si vous me la confiez.</p>
       <div class="actions">
         <a class="btn btn-primary" data-umami-event="contact-cta" href="mailto:julien@julienlemaitre.fr?subject=Diagnostic%20process%20-%20Qualification%20de%20leads">
           Demander un diagnostic
@@ -434,9 +434,9 @@
 
 <footer class="pied">
 <div class="large">
-<p>Julien Lemaitre, développeur web et applications.<br>Saint-Saturnin-lès-Apt, Vaucluse. SIREN 990 293 003.</p>
+<p>Julien Lemaitre, développeur web et applications.<br>Saint-Saturnin-lès-Apt, Vaucluse. SIREN&nbsp;990&nbsp;293&nbsp;003.</p>
 <ul>
-<li><a href="/montee-de-version-symfony">Migrer vers Symfony 7.4</a></li>
+<li><a href="/montee-de-version-symfony">Migrer vers Symfony&nbsp;7.4</a></li>
 <li><a href="/blog">Blog</a></li>
 <li><a href="https://www.google.com/maps?cid=1825146006568391071" target="_blank" rel="noopener" data-umami-event="fiche-google-footer">Fiche Google</a></li>
 <li><a href="https://www.linkedin.com/in/julienltm" target="_blank" rel="noopener" data-umami-event="linkedin-footer">LinkedIn</a></li>
