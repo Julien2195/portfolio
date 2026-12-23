@@ -3,23 +3,35 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://julienlemaitre.fr/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://julienlemaitre.fr/assets/og-accueil.png</image:loc>
-      <image:title>Julien Lemaitre, développeur back-end PHP/Symfony freelance</image:title>
+      <image:loc>https://julienlemaitre.fr/assets/julien-lemaitre.webp</image:loc>
+      <image:title>Julien Lemaitre, développeur web et applications dans le Luberon</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://julienlemaitre.fr/ia-pme-luberon</loc>
-    <lastmod>2026-11-11</lastmod>
+    <loc>https://julienlemaitre.fr/creation-site-internet-luberon</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://julienlemaitre.fr/assets/og-ia-pme-luberon.png</image:loc>
-      <image:title>Moins de paperasse, plus de temps pour votre métier</image:title>
+      <image:loc>https://julienlemaitre.fr/assets/site-osteopathes-ordinateur.webp</image:loc>
+      <image:title>Projet de refonte du site d'un cabinet d'ostéopathie</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://julienlemaitre.fr/automatisation-pme-luberon</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://julienlemaitre.fr/developpeur-symfony-freelance</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://julienlemaitre.fr/montee-de-version-symfony</loc>

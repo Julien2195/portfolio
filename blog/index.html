@@ -8,11 +8,11 @@
 <meta name="description" content="Guides pratiques sur la migration Symfony, les intégrations API et l'automatisation de process. Retours d'expérience et comparatifs d'outils." />
 <meta name="author" content="Julien Lemaitre" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="theme-color" content="#faf8f5" />
+<meta name="theme-color" content="#edb13a" />
 
 <link rel="canonical" href="https://julienlemaitre.fr/blog" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="fr_FR" />
@@ -20,17 +20,18 @@
 <meta property="og:title" content="Blog — Symfony, intégrations et automatisation" />
 <meta property="og:description" content="Guides pratiques sur la migration Symfony, les intégrations API et l'automatisation de process." />
 <meta property="og:url" content="https://julienlemaitre.fr/blog" />
-<meta property="og:image" content="https://julienlemaitre.fr/assets/og-image.png" />
+<meta property="og:image" content="https://julienlemaitre.fr/assets/og-2027.png" />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Blog — Symfony, intégrations et automatisation" />
 <meta name="twitter:description" content="Guides pratiques sur la migration Symfony, les intégrations API et l'automatisation." />
-<meta name="twitter:image" content="https://julienlemaitre.fr/assets/og-image.png" />
+<meta name="twitter:image" content="https://julienlemaitre.fr/assets/og-2027.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/article.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" />
+<link rel="stylesheet" href="/assets/site.css?v=1" />
+<link rel="stylesheet" href="/assets/article.css?v=2" />
 
 <script type="application/ld+json">
 {
@@ -78,7 +79,7 @@
     padding: 28px 32px;
     background: var(--bg-card);
     border: 1px solid var(--border-soft);
-    border-radius: 10px;
+    border-radius: 0;
     text-decoration: none;
     color: inherit;
     transition: border-color 0.15s ease, transform 0.1s ease;
@@ -93,8 +94,7 @@
     flex-wrap: wrap;
     align-items: center;
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    font-size: 14px;
     color: var(--fg-dim);
     margin-bottom: 12px;
   }
@@ -117,8 +117,7 @@
   }
   .article-card .article-read {
     font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    font-size: 14px;
     color: var(--accent);
     display: inline-flex;
     align-items: center;
@@ -131,7 +130,7 @@
     margin-top: 48px;
     padding: 28px 32px;
     border: 1px dashed var(--border);
-    border-radius: 10px;
+    border-radius: 0;
     color: var(--fg-dim);
   }
   .upcoming h2 {
@@ -139,7 +138,6 @@
     color: var(--fg-muted);
     margin: 0 0 16px;
     font-weight: 500;
-    letter-spacing: 0.02em;
   }
   .upcoming ul {
     list-style: none;
@@ -165,21 +163,24 @@
 </head>
 <body>
 
-<nav class="top" aria-label="Fil d'Ariane">
-  <div class="container">
-    <a href="/" class="brand">Julien Lemaitre</a>
-    <span class="crumb">
-      <a href="/">Accueil</a>
-      <span class="sep">/</span>
-      Blog
-    </span>
-  </div>
-</nav>
+<div class="ocre">
+<header class="large entete">
+<a class="marque" href="/">Julien Lemaitre</a>
+<nav aria-label="Navigation principale"><ul class="menu">
+<li><a href="/creation-site-internet-luberon">Sites internet</a></li>
+<li><a href="/automatisation-pme-luberon">Automatisation</a></li>
+<li><a href="/automatisation-pme-luberon#atelier">Ateliers IA</a></li>
+<li><a href="/developpeur-symfony-freelance">Équipes techniques</a></li>
+<li><a href="/#realisations">Réalisations</a></li>
+</ul></nav>
+</header>
+</div>
 
 <article class="case-page">
   <div class="container">
 
-    <header class="head">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / Blog</nav>
+<header class="head">
       <p class="eyebrow">Blog</p>
       <h1>Notes techniques : Symfony, intégrations et automatisation</h1>
       <p class="lede">
@@ -229,11 +230,16 @@
   </div>
 </article>
 
-<footer>
-  <div class="container">
-    <span>© 2026 Julien Lemaitre · SIRET 990 293 003 00010 · <a href="/mentions-legales">Mentions légales</a></span>
-    <span><a href="mailto:julien@julienlemaitre.fr" data-umami-event="mail-footer">julien@julienlemaitre.fr</a> · <a href="tel:+33620531046" data-umami-event="phone-footer">06 20 53 10 46</a> · <a href="https://www.linkedin.com/in/julienltm" data-umami-event="linkedin-footer" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://malt.fr/profile/julienlemaitre" data-umami-event="malt-footer" target="_blank" rel="noopener">Malt ↗</a></span>
-  </div>
+<footer class="pied">
+<div class="large">
+<p>Julien Lemaitre, développeur web et applications.<br>Saint-Saturnin-lès-Apt, Vaucluse. SIREN 990 293 003.</p>
+<ul>
+<li><a href="/montee-de-version-symfony">Migrer vers Symfony 7.4</a></li>
+<li><a href="/blog">Blog</a></li>
+<li><a href="https://www.linkedin.com/in/julienltm" target="_blank" rel="noopener" data-umami-event="linkedin-footer">LinkedIn</a></li>
+<li><a href="/mentions-legales">Mentions légales</a></li>
+</ul>
+</div>
 </footer>
 
 </body>

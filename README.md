@@ -1,8 +1,18 @@
 # Portfolio Julien Lemaitre
 
-Site statique HTML/CSS pur — développeur PHP/Symfony freelance (montées de version, reprise de code, intégrations API, automatisation).
+Site statique HTML/CSS, sans étape de build. Refonte de décembre 2026.
 
-## Statut
+| Page | Rôle |
+|---|---|
+| `/` | Qui je suis, deux entrées (entreprises, équipes techniques), prix, réalisations |
+| `/creation-site-internet-luberon` | Sites internet et référencement |
+| `/automatisation-pme-luberon` | Automatisation et atelier IA (remplace `/ia-pme-luberon`) |
+| `/developpeur-symfony-freelance` | ESN, agences, éditeurs |
+| `/montee-de-version-symfony`, `/blog`, `/cas/*` | Articles |
+
+Le style commun est dans `assets/site.css`, les articles ajoutent `assets/article.css`. Ces fichiers sont mis en cache un an : à chaque changement, augmenter le `?v=` de leurs liens dans les pages.
+
+## Historique (v1, mai 2026)
 
 **v1 — livrée et déployée le 20 mai 2026.**
 
@@ -70,7 +80,7 @@ grep -rl 'julienlemaitre.fr' . --include='*.html' --include='*.xml' --include='*
 Vérifie aussi :
 - **Email** : `julien@julienlemaitre.fr` (présent dans index, footer, mailto, JSON-LD). Adresse pro sur le domaine (boîte OVH).
 - **Téléphone** : `+33620531046` / `06 20 53 10 46`
-- **SIRET** : `990 293 003 00010`
+- **SIREN** : `990 293 003`
 - **Lien Malt** : `https://malt.fr/profile/julienlemaitre`
 
 ## Déploiement Vercel
