@@ -8,7 +8,7 @@ Site statique HTML/CSS, sans étape de build. Refonte de décembre 2026.
 | `/creation-site-internet-luberon` | Sites internet et référencement |
 | `/automatisation-pme-luberon` | Automatisation et atelier IA (remplace `/ia-pme-luberon`) |
 | `/developpeur-symfony-freelance` | ESN, agences, éditeurs |
-| `/montee-de-version-symfony`, `/blog`, `/cas/*` | Articles |
+| `/montee-de-version-symfony`, `/blog` | Articles (les anciens `/cas/*` renvoient vers l'automatisation) |
 
 Le style commun est dans `assets/site.css`, les articles ajoutent `assets/article.css`. Ces fichiers sont mis en cache un an : à chaque changement, augmenter le `?v=` de leurs liens dans les pages.
 
