@@ -12,6 +12,8 @@ main { max-width: 42rem; margin: 0 auto; padding: 32px 16px 64px; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
 h2 { font-size: 1.1rem; margin: 28px 0 6px; }
 p { margin: 0; color: var(--soft); }
+section ul { margin: 6px 0 0; padding-left: 1.2rem; color: var(--soft); }
+section li { margin: 6px 0; }
 .updated { margin-bottom: 24px; }
 .commitments { border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 8px; }
 .commitments li { margin: 4px 0; }
@@ -23,15 +25,29 @@ nav a { margin-right: 16px; }
 <body>
 <main>
 <h1>Supprimer ton compte Parole</h1>
-<p class="updated">Mise à jour le 27 décembre 2026</p>
+<p class="updated">Mise à jour le 29 décembre 2026</p>
+<section>
 <h2>Depuis l’app</h2>
-<p>Ouvre ton profil, puis « Supprimer mon compte » et confirme. Pour un compte Apple, Apple te redemande une confirmation. Ton compte est alors supprimé, nous demandons à Apple ou à Google de révoquer la connexion, et ce que l’app gardait sur ton téléphone est effacé.</p>
+<p>Ouvre ton profil, puis « Supprimer mon compte » et confirme. Pour un compte Apple, Apple te redemande une confirmation. Ton compte est alors supprimé, nous demandons à Apple ou à Google de révoquer la connexion, et ce que l’app gardait sur ton téléphone est effacé, sauf l’apparence, « Aider à améliorer l’app » et le fait d’avoir vu la visite.</p>
+</section>
+<section>
 <h2>Sans l’app</h2>
-<p>Écris à <a href="mailto:julien@julienlemaitre.fr">julien@julienlemaitre.fr</a> depuis l’adresse e-mail de ton compte Apple ou Google, en demandant la suppression de ton compte Parole. Si tu as choisi « Masquer mon adresse e-mail » avec Apple, indique l’adresse relais (…@privaterelay.appleid.com) visible dans les réglages de ton iPhone (ton nom &gt; Se connecter avec Apple &gt; Parole) : nous t’écrivons à cette adresse, et ta réponse confirme que le compte est bien le tien. Ton compte est supprimé dans un délai d’un mois au plus. Ce que l’app garde sur ton téléphone n’est effacé qu’en désinstallant l’app.</p>
+<p>Écris à <a href="mailto:julien@julienlemaitre.fr">julien@julienlemaitre.fr</a> depuis l’adresse e-mail de ton compte Apple ou Google, en demandant la suppression de ton compte Parole. Si tu as choisi « Masquer mon adresse e-mail » avec Apple, indique l’adresse relais (…@privaterelay.appleid.com) visible dans les réglages de ton iPhone (ton nom &gt; Se connecter avec Apple &gt; Parole) : nous t’écrivons à cette adresse, et ta réponse confirme que le compte est bien le tien. Ton compte est supprimé dans un délai d’un mois au plus. Ce que l’app garde sur ton téléphone n’est effacé qu’en désinstallant l’app. Une question : <a href="tel:+33620531046">06 20 53 10 46</a>.</p>
+</section>
+<section>
 <h2>Ce qui est supprimé</h2>
 <p>Ton compte : ton identifiant, ton nom, ton e-mail, le lien de ta photo de profil Google et tes sessions de connexion. Nos serveurs ne gardent ni tes enregistrements, ni tes transcriptions, ni tes résultats.</p>
+</section>
+<section>
 <h2>Ce qui reste</h2>
-<p>Les compteurs d’analyses et de synthèses vocales : la date de chaque appel (et, pour une synthèse, son nombre de caractères) et une empreinte pseudonymisée de ton identifiant de connexion, sans lien avec ton compte une fois celui-ci supprimé, effacés au-delà de 30 jours. Ils empêchent de remettre la limite d’usage à zéro en recréant un compte. Le garde-fou contre les rafales garde la date de chaque appel et cette empreinte pendant une heure. Les journaux techniques de notre hébergeur (Supabase) peuvent garder ton adresse IP et la date de tes connexions pendant une courte durée ; aucun journal d’audit de connexion n’est écrit dans notre base.</p>
+<p>Quelques informations restent un temps limité, sans lien avec ton compte supprimé.</p>
+<ul>
+<li>Les compteurs d’analyses et de synthèses vocales : la date de chaque appel (et, pour une synthèse, son nombre de caractères) et une empreinte calculée à partir de ton identifiant de connexion. Ils sont effacés au bout de 30 jours environ. Ils évitent qu’un compte recréé remette la limite d’usage à zéro.</li>
+<li>Pour bloquer les appels trop rapprochés, nous gardons aussi la date de chaque appel et cette empreinte pendant une à deux heures.</li>
+<li>Les journaux techniques de nos hébergeurs (Supabase et Google Cloud) peuvent garder ton adresse IP et la date de tes connexions le temps prévu par ces services ; aucun journal d’audit de connexion n’est écrit dans notre base.</li>
+<li>Les statistiques d’usage, 13 mois au plus. Elles ne sont reliées à aucun compte : nous ne pouvons ni retrouver ni effacer les tiennes.</li>
+</ul>
+</section>
 <nav><a href="../confidentialite/">Politique de confidentialité</a>
 <a href="../cgu/">Conditions d’utilisation</a>
 <a href="../suppression-compte/">Supprimer ton compte</a>

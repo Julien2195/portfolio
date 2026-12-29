@@ -12,6 +12,8 @@ main { max-width: 42rem; margin: 0 auto; padding: 32px 16px 64px; }
 h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 4px; }
 h2 { font-size: 1.1rem; margin: 28px 0 6px; }
 p { margin: 0; color: var(--soft); }
+section ul { margin: 6px 0 0; padding-left: 1.2rem; color: var(--soft); }
+section li { margin: 6px 0; }
 .updated { margin-bottom: 24px; }
 .commitments { border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 8px; }
 .commitments li { margin: 4px 0; }
@@ -23,30 +25,131 @@ nav a { margin-right: 16px; }
 <body>
 <main>
 <h1>Ta voix t’appartient</h1>
-<p class="updated">Mise à jour le 27 décembre 2026</p>
-<ul class="commitments"><li>Audio effacé après l’analyse et la réécoute</li><li>Aucune revente de tes données</li><li>Audio transcrit dans l’Union européenne</li></ul>
-<h2>Ce qu’on collecte</h2>
-<p>À la connexion, Apple ou Google nous transmettent ton identifiant, ton nom et ton e-mail, et, pour Google, le lien de ta photo de profil Google. À chaque connexion, Supabase enregistre aussi des données techniques : ton adresse IP, le type de ton appareil (user-agent) et la date et la durée de ta session. Quand tu demandes une analyse (une prise, un exercice ou une réponse au jury), l’enregistrement de ta prise est envoyé pour être transcrit, avec le format, le sujet et le plan que tu as saisis. Quand tu demandes une réécriture de tes passages (« Mieux dire ») ou qu’une relance suit ta réponse, ce sont les mots déjà transcrits qui sont envoyés, sans audio. Les dates de tes oraux, tes objectifs et ce que tu déclares sur ton trac ne sont pas envoyés. La reconnaissance vocale qui surligne le texte pendant une lecture se fait sur ton téléphone : rien n’est envoyé ni gardé.</p>
-<h2>Ce qu’on garde</h2>
-<p>Ni l’audio, ni la transcription, ni le résultat ne sont conservés sur nos serveurs : le résultat (transcription et mesures, jamais l’audio) est enregistré sur ton appareil, pour ton historique, et effacé à la déconnexion et à la suppression du compte. Le fichier audio est effacé de ton téléphone après l’analyse. Pour que tu puisses réécouter une prise qui contient des tics à repérer (« Repère tes euh »), son fichier peut rester sur ton téléphone le temps de l’écran de résultat. Il est effacé dès que tu as fini de la réécouter, dès que tu quittes cet écran ou l’app (passage en arrière-plan), au plus tard 15 minutes après l’analyse, à la déconnexion, à la suppression du compte et au lancement suivant de l’app. Il n’entre jamais dans ton historique. Une prise qui n’a pas pu être analysée (par exemple sans réseau) peut rester jusqu’à 24 heures sur ton appareil, le temps de réessayer. Passé ce délai, elle est effacée dès que l’app est ouverte ou revient à l’écran. Elle est aussi effacée à la déconnexion et à la suppression du compte. Les images de tes slides restent sur ton appareil et ne sont jamais envoyées : elles sont effacées quand tu abandonnes la session, et au plus tard au lancement suivant de l’app ; le nom du fichier de tes slides et le moment où tu as changé de slide sont gardés avec le résultat, dans ton historique. Les passages où tu as accroché (les mots dits et, si tu l’as redit, la réécriture proposée par le coach) sont gardés sur ton appareil pour « Tes passages », une centaine au plus, et effacés à la déconnexion et à la suppression du compte. Ton calendrier de révision (compétences, passages, mot cible et moments d’accroc à revoir : démarrage, transitions ou fin) est gardé sur ton appareil et effacé à la déconnexion et à la suppression du compte. Tes oraux à préparer (la date, le format et les objectifs de chacun) sont gardés sur ton appareil et effacés à la déconnexion et à la suppression du compte. Tes séances (les jours où tu t’es entraîné, sur tes 365 derniers jours pratiqués, et pour chaque jour les exercices faits et leur résultat) sont gardées sur ton appareil et effacées à la déconnexion et à la suppression du compte.</p>
-<h2>Sauvegarde de ton appareil</h2>
-<p>Ce que l’app garde sur ton appareil (historique, progression, prises en attente) peut être inclus dans la sauvegarde de ton appareil (iCloud ou Google), selon tes réglages. Une prise en attente, son audio compris, est rangée dans les documents de l’app : si une sauvegarde de ton appareil (iCloud ou Google) a lieu tant qu’elle attend, elle peut y être copiée et y rester jusqu’à ce que cette sauvegarde soit remplacée. Parole ne peut pas l’effacer de ta sauvegarde. Le fichier gardé pour la réécoute et les images de tes slides sont rangés dans le cache de l’app, qui n’entre pas dans ces sauvegardes.</p>
-<h2>Compteurs d’analyses</h2>
-<p>Pour limiter les abus, chaque analyse et chaque synthèse vocale laisse une ligne avec sa date (et, pour une synthèse, son nombre de caractères) et une empreinte pseudonymisée (hachage salé) de ton identifiant de connexion Apple ou Google : c’est une donnée personnelle pseudonymisée, qui ne contient ni ton nom ni ton e-mail. Ces lignes sont liées à l’identifiant de ton compte tant qu’il existe ; si tu supprimes ton compte, ce lien disparaît mais l’empreinte reste, pour que la limite d’usage s’applique encore. Elles sont effacées chaque jour au-delà de 30 jours. Un garde-fou contre les rafales d’appels garde aussi la date de chaque appel et cette même empreinte, sans lien avec ton compte, pendant une heure.</p>
-<h2>Avec qui</h2>
-<p>Notre serveur d’analyse tourne sur Supabase Edge Functions. AssemblyAI transcrit l’audio dans l’Union européenne ; à la fin de l’analyse, nous lui demandons d’effacer le fichier et la transcription. Quand la mesure de la voix est active, l’audio passe aussi par notre service de mesure de la voix, hébergé par Google Cloud Run à Paris, qui ne le garde que le temps du calcul. Supabase héberge les comptes et les compteurs dans l’Union européenne (Irlande). Apple et Google gèrent la connexion. Aucune donnée n’est vendue.</p>
-<h2>Le coach</h2>
-<p>Le retour du coach, les questions du jury, le jugement de certaines réponses, les réécritures de « Mieux dire » et les relances sont rédigés par un modèle de langage, joint par OpenRouter. Il reçoit la transcription (les mots, jamais l’audio), les mesures, le format, le sujet, le plan et, pour une réponse, la question posée. OpenRouter n’envoie la demande qu’à des fournisseurs de modèles qui ne s’en servent pas pour entraîner leurs modèles et uniquement vers des services sans conservation des données (« zero data retention »). Ce traitement peut avoir lieu hors de l’Union européenne.</p>
-<h2>La voix des questions</h2>
-<p>Quand l’app te dit à voix haute une question, une relance ou un bilan, elle en envoie uniquement le texte à notre serveur, qui le transmet à Microsoft Azure Speech (ressource en France, région France Central) pour la synthèse vocale. Ce texte peut reprendre quelques-uns de tes mots ; ta voix n’est jamais envoyée à Microsoft. Nos serveurs ne gardent ni ce texte ni l’audio produit, et Microsoft indique ne conserver ni l’un ni l’autre pour la synthèse en temps réel. Les questions que nous avons écrites sont enregistrées à l’avance avec la même voix : rien de toi n’est envoyé pour les dire.</p>
+<p class="updated">Mise à jour le 29 décembre 2026</p>
+<ul class="commitments"><li>Ton audio n’est pas gardé sur nos serveurs</li><li>Ton historique reste sur ton téléphone</li><li>Ni publicité, ni vente de tes données</li><li>Tu peux refuser les statistiques et supprimer ton compte</li></ul>
+<section>
+<h2>Qui est responsable</h2>
+<p>Julien LEMAITRE, entrepreneur individuel (micro-entreprise), SIREN 990 293 003, 88 allée de l’Angevine, 84270 Vedène. Pour toute question sur tes données : <a href="mailto:julien@julienlemaitre.fr">julien@julienlemaitre.fr</a> ou <a href="tel:+33620531046">06 20 53 10 46</a>. Nous n’avons pas de délégué à la protection des données.</p>
+</section>
+<section>
+<h2>À partir de 15 ans</h2>
+<p>Parole s’adresse aux personnes de 15 ans et plus. Si tu as moins de 15 ans, n’utilise pas l’app. Si ton enfant de moins de 15 ans a créé un compte, écris-nous : nous le supprimerons. Le parent d’un mineur plus âgé peut aussi nous demander de supprimer son compte.</p>
+</section>
+<section>
+<h2>Ce que nous recevons</h2>
+<p>Tu choisis ce que tu dis. Évite les informations très personnelles (santé, religion, opinions politiques, vie sexuelle), les tiennes ou celles d’une autre personne : l’app n’en a pas besoin.</p>
+<ul>
+<li>À la connexion : ton identifiant Apple ou Google, ton e-mail et, s’ils sont fournis, ton nom et le lien de ta photo de profil Google. Avec Apple, tu peux masquer ton e-mail. Notre hébergeur de comptes, Supabase, enregistre aussi ton adresse IP, le type de ton appareil et les dates de tes sessions.</li>
+<li>Quand tu demandes une analyse (une prise, un exercice ou une réponse au jury) : l’enregistrement et, selon le cas, sa date, le format, le sujet, le plan, l’exercice et son niveau, ou la question posée.</li>
+<li>Quand tu demandes une réécriture (« Mieux dire ») ou qu’une relance suit ta réponse : les mots déjà transcrits, avec leur minutage, et le format, le sujet ou la question. Jamais l’audio.</li>
+<li>Quand l’app te parle : le texte à dire. Il peut reprendre quelques-uns de tes mots. Les questions enregistrées à l’avance n’envoient rien.</li>
+<li>À chaque lancement, même avant la connexion : des informations techniques pour les mises à jour de l’app.</li>
+<li>Pendant que tu utilises l’app : des statistiques d’usage, si tu ne les as pas refusées.</li>
+</ul>
+</section>
+<section>
+<h2>Ce que nous ne recevons pas</h2>
+<p>Les images de tes slides, la date de tes oraux, tes objectifs, tes craintes et ton trac ne sont pas envoyés. Pour tes oraux, seul un délai approximatif avant ton oral peut figurer dans les statistiques d’usage. La reconnaissance vocale qui surligne le texte pendant une lecture se fait sur ton téléphone : rien de ce qu’elle entend n’est envoyé ni gardé. Nous n’utilisons pas ta voix pour t’identifier et nous n’en déduisons pas tes émotions.</p>
+</section>
+<section>
+<h2>Pourquoi, et sur quelle base</h2>
+<p>Sans e-mail ni identifiant de connexion, pas de compte. Sans enregistrement, pas d’analyse. Le sujet, le plan, les slides, la date de ton oral, ton trac et les statistiques sont facultatifs.</p>
+<ul>
+<li>Créer et gérer ton compte. Base : le contrat, c’est-à-dire les conditions d’utilisation que tu acceptes.</li>
+<li>Transcrire ta voix, la mesurer, te faire un retour, poser les questions du jury et les dire à voix haute. Base : le contrat.</li>
+<li>Protéger les comptes (adresse IP, type d’appareil, dates de session). Base : notre intérêt légitime à un service sûr.</li>
+<li>Limiter le nombre d’analyses et bloquer les abus (compteurs). Base : notre intérêt légitime à éviter les abus et à maîtriser les coûts.</li>
+<li>Mettre l’app à jour et réparer un lancement raté. Base : notre intérêt légitime à une app qui marche.</li>
+<li>Voir où l’app coince et l’améliorer (statistiques d’usage). Base : notre intérêt légitime à améliorer l’app. Tu peux les refuser à tout moment.</li>
+<li>Répondre à tes messages. Base : notre obligation légale quand il s’agit de tes droits sur tes données, sinon notre intérêt légitime à te répondre.</li>
+</ul>
+</section>
+<section>
 <h2>Ton accord avant l’envoi</h2>
-<p>Avant d’envoyer ta voix ou tes mots à ces prestataires, l’app te dit qui reçoit quoi et te demande ton accord. Si tu refuses, rien ne leur est envoyé, et l’analyse ne peut pas se faire. Ton accord (sa date et la version du texte accepté) est gardé sur ton appareil, et effacé à la déconnexion, à la suppression du compte et par « Recommencer à zéro » : l’app te le redemande ensuite. Pour le retirer, déconnecte-toi depuis ton profil : ton historique et tes prises en attente, gardés sur ton appareil, sont alors effacés aussi.</p>
+<p>Avant le premier envoi de ta voix ou de tes mots, l’app te montre qui reçoit quoi et te demande ton accord. Si tu refuses, rien n’est envoyé à ces prestataires et l’analyse ne peut pas se faire. Ton accord est gardé sur ton téléphone. Pour le retirer, déconnecte-toi depuis ton profil : l’app te reposera la question. La déconnexion efface aussi ton historique et tes prises en attente, gardés sur ton téléphone.</p>
+</section>
+<section>
+<h2>Qui reçoit tes données</h2>
+<p>Ces entreprises travaillent pour nous, sauf Apple et Google pour la connexion. Nous ne vendons aucune donnée. Nous pouvons aussi devoir en transmettre à une autorité si la loi l’exige.</p>
+<ul>
+<li>Supabase (comptes, compteurs, serveur d’analyse) : ton compte, tes connexions et les compteurs, gardés en Irlande. L’audio et les mots passent par son serveur sans y être gardés ; l’app lui demande de faire tourner l’analyse en Irlande aussi.</li>
+<li>AssemblyAI (transcription, IA) : l’enregistrement, traité sur ses serveurs de l’Union européenne.</li>
+<li>Google Cloud Run à Paris (mesure de la voix, quand elle est active, et statistiques) : l’enregistrement, le temps du calcul seulement ; les statistiques d’usage et ton adresse IP. La base des statistiques est chez Supabase, à Paris aussi.</li>
+<li>OpenRouter, puis le fournisseur du modèle de langage (coach et jury, IA) : les mots, les mesures, le format, le sujet, le plan et la question. Jamais l’audio, ni le nom et l’e-mail de ton compte. Si tu dis ton nom pendant ta prise, il fait partie des mots envoyés. Ce traitement peut avoir lieu hors de l’Union européenne, notamment aux États-Unis.</li>
+<li>Microsoft Azure Speech (voix de synthèse, IA) : le texte à dire. Jamais ta voix. Notre ressource est en France, mais Microsoft peut traiter la demande dans une autre région, y compris hors de l’Union européenne.</li>
+<li>Expo (mises à jour de l’app), aux États-Unis : un identifiant aléatoire créé pour cette installation et sans lien avec ton compte, le système (iOS ou Android), les versions de l’app et des mises à jour, ton adresse IP et, si un lancement a échoué, le texte technique de l’erreur.</li>
+<li>OVHcloud, notre messagerie, si tu nous écris : ton adresse e-mail et ton message.</li>
+<li>Apple et Google, pour la connexion : ils agissent pour leur propre compte, selon leurs propres règles.</li>
+</ul>
+</section>
+<section>
+<h2>Hors de l’Union européenne</h2>
+<p>Plusieurs de ces entreprises sont américaines ou peuvent accéder à des informations depuis un pays hors de l’Union européenne, même quand le traitement principal a lieu en Europe. Leurs contrats ou leurs politiques prévoient des garanties pour ces transferts : selon l’entreprise, les clauses contractuelles types de la Commission européenne ou le cadre de protection des données entre l’Union européenne et les États-Unis (Data Privacy Framework). Écris-nous pour savoir laquelle s’applique et en recevoir une copie.</p>
+</section>
+<section>
 <h2>Et l’IA ?</h2>
-<p>Nous n’utilisons pas tes enregistrements pour entraîner des modèles. Notre prestataire de transcription propose un programme d’amélioration de ses modèles à partir des données traitées : nous désactivons ce partage sur notre compte avant d’ouvrir l’app au public.</p>
-<h2>Pourquoi et combien de temps</h2>
-<p>Nous traitons ces données pour te rendre le service que tu demandes (les conditions d’utilisation que tu acceptes), et les compteurs pour protéger le service contre les abus (notre intérêt légitime). Ton compte est gardé tant que tu ne le supprimes pas.</p>
+<p>La transcription, le retour du coach, le jugement de certaines réponses, les questions du jury, les relances, les réécritures et la voix qui te parle sont produits par des systèmes d’IA. Ils peuvent se tromper. Aucune décision ayant un effet juridique, ou aussi important pour toi, n’est prise automatiquement. Nous n’utilisons ni tes enregistrements ni tes textes pour entraîner des modèles.</p>
+<ul>
+<li>AssemblyAI indique dans sa documentation ne pas utiliser pour l’entraînement les fichiers envoyés à ses serveurs européens, ceux que nous utilisons.</li>
+<li>Par OpenRouter, nous exigeons des fournisseurs qui déclarent ne pas conserver tes données et ne pas s’en servir pour entraîner leurs modèles. OpenRouter annonce une exception : un contrôle automatique des contenus pédocriminels, où un contenu signalé peut être gardé.</li>
+<li>Microsoft indique ne conserver ni le texte ni l’audio de la synthèse vocale en temps réel.</li>
+</ul>
+</section>
+<section>
+<h2>Combien de temps, chez nous et nos prestataires</h2>
+<p>Ni l’audio, ni la transcription, ni le résultat ne sont conservés sur nos serveurs : ils n’y passent que le temps de l’analyse.</p>
+<ul>
+<li>Audio et transcription chez AssemblyAI. Nous demandons leur effacement à la fin de l’analyse, et nous réessayons si la demande échoue. Si elle échoue encore, ou si la transcription n’a pas pu être créée, ils restent chez AssemblyAI jusqu’à leur effacement automatique : sous 48 heures pour l’audio et après 30 jours pour les transcriptions, selon sa documentation.</li>
+<li>Ton compte. Jusqu’à ce que tu le supprimes. Un compte inactif n’est pas supprimé automatiquement.</li>
+<li>Compteurs d’usage : la date de chaque analyse, réécriture, relance ou synthèse vocale (avec son nombre de caractères) et une empreinte calculée à partir de ton identifiant Apple ou Google. 30 jours environ. Cette empreinte ne contient ni ton nom ni ton e-mail, mais c’est une donnée personnelle. Si tu supprimes ton compte, le lien avec lui disparaît, mais l’empreinte reste jusqu’à la fin des 30 jours, pour qu’un compte recréé ne remette pas la limite à zéro.</li>
+<li>Pour bloquer les appels trop rapprochés, nous gardons aussi la date de chaque appel et cette empreinte pendant une à deux heures.</li>
+<li>Statistiques d’usage. 13 mois au plus.</li>
+<li>Texte de l’erreur d’un lancement raté. Trois jours, selon Expo, qui ne donne pas de durée pour les autres informations de mise à jour.</li>
+<li>Journaux techniques de nos hébergeurs (Supabase et Google Cloud), avec l’adresse IP. Le temps prévu par ces services. Écris-nous pour connaître la durée en vigueur.</li>
+<li>Tes messages. Le temps de te répondre, puis tant qu’ils sont utiles pour prouver que ta demande a été traitée.</li>
+</ul>
+</section>
+<section>
+<h2>Combien de temps, sur ton téléphone</h2>
+<p>Sauf mention contraire, ce que l’app garde sur ton téléphone est effacé à la déconnexion, à la suppression du compte et par « Recommencer à zéro ».</p>
+<ul>
+<li>L’enregistrement. Effacé après l’analyse. S’il contient des tics à réécouter (« Repère tes euh »), il peut rester 15 minutes au plus ; il est effacé avant si tu as fini, si tu quittes l’écran ou l’app.</li>
+<li>Une prise qui n’a pas pu être analysée (sans réseau, par exemple), avec ce que tu as saisi pour elle, craintes et trac compris. 24 heures, puis effacée dès que l’app est ouverte ou revient à l’écran.</li>
+<li>Ton historique : tes 30 dernières répétitions, avec le sujet, la transcription, les mesures, le retour, les questions du jury, le nom du fichier et le minutage de tes slides, et les craintes et le trac que tu as déclarés. Jamais l’audio.</li>
+<li>Ton entraînement : progression, séances (tes 365 derniers jours pratiqués), étapes des bases, passages à redire (100 passages au plus), révisions, oraux à préparer, rappel et, pour chaque niveau, ton dernier essai (date, durée, mesures, texte lu et place des mots à revoir).</li>
+<li>La date et la version de ce que tu as accepté : les conditions d’utilisation et l’envoi de ta voix.</li>
+<li>Les images de tes slides : jamais envoyées, effacées quand tu abandonnes la session, au plus tard au lancement suivant.</li>
+<li>L’apparence et ton choix sur les statistiques : gardés jusqu’à la désinstallation, même après une déconnexion.</li>
+</ul>
+</section>
+<section>
+<h2>La sauvegarde de ton téléphone</h2>
+<p>Si ton téléphone est sauvegardé (iCloud ou Google), ces données peuvent être copiées dans ta sauvegarde, y compris une prise en attente avec son audio. Nous ne pouvons pas les effacer de ta sauvegarde. L’enregistrement gardé pour la réécoute et les images de tes slides n’y entrent pas.</p>
+</section>
+<section>
+<h2>Les statistiques d’usage</h2>
+<p>Elles servent à voir où l’app coince. Elles viennent d’une liste fermée : ouverture de l’app, étapes et exercices (compétence, niveau, réussi ou non), façon dont une lecture s’arrête, répétitions et jurys (type d’oral, nombre de réponses), pannes, bases passées ou terminées, délai approximatif quand tu ajoutes un oral. Elles ne contiennent jamais ta voix, tes mots, ton sujet, la date de ton oral, ton trac, ton nom, ton e-mail ni l’identifiant de ton compte ou de ton téléphone.</p>
+<ul>
+<li>Où elles vont : vers notre propre outil, à Paris. Il enregistre aussi l’heure, le système, le type d’appareil, la langue de l’app et le pays ; la région et la ville sont effacées.</li>
+<li>Ton adresse IP : l’outil s’en sert pour trouver le pays et calculer un identifiant de visite renouvelé chaque jour, sans l’enregistrer. Google peut garder cette adresse dans ses journaux techniques.</li>
+<li>Pour les refuser : coupe « Aider à améliorer l’app » sur l’écran d’accord, avant le premier envoi, ou plus tard dans ton profil. Le reste de l’app marche pareil.</li>
+<li>Rien ne part avant l’écran d’accord, où elles sont activées par défaut. Comme elles ne sont pas reliées à ton compte, nous ne pouvons pas retrouver celles déjà envoyées.</li>
+</ul>
+</section>
+<section>
 <h2>Tes droits</h2>
-<p>Accès, rectification, effacement, portabilité et opposition. Tu peux supprimer ton compte depuis ton profil : nous demandons aussi à Apple ou à Google de révoquer la connexion. Tu peux aussi effacer tout ce que l’app garde sur ton téléphone (historique, progression, tes oraux, passages, prises en attente) sans supprimer ton compte : ouvre ton profil, puis « Recommencer à zéro ». Ton compte reste connecté et les compteurs d’usage de nos serveurs ne changent pas. Pour toute demande, écris à <a href="mailto:julien@julienlemaitre.fr">julien@julienlemaitre.fr</a>. Tu peux aussi adresser une réclamation à la CNIL (www.cnil.fr). Responsable du traitement : Julien LEMAITRE, entrepreneur individuel (micro-entreprise), SIREN 990 293 003, 88 allée de l’Angevine, 84270 Vedène.</p>
+<p>Tu peux demander à consulter tes données, à les corriger, à les effacer, à en limiter l’usage ou à en recevoir une copie réutilisable. Tu peux t’opposer à ce qui repose sur notre intérêt légitime (sécurité, compteurs, mises à jour, statistiques). Tu peux aussi dire ce qu’elles doivent devenir après ta mort.</p>
+<ul>
+<li>Supprimer ton compte : profil, puis « Supprimer mon compte ». Nous demandons aussi à Apple ou à Google de révoquer la connexion.</li>
+<li>Effacer ce qui est sur ton téléphone sans supprimer ton compte : profil, puis « Recommencer à zéro ». L’apparence, ton choix sur les statistiques et les compteurs de nos serveurs ne changent pas.</li>
+<li>Pour tout le reste : écris à <a href="mailto:julien@julienlemaitre.fr">julien@julienlemaitre.fr</a>. Nous répondons dans un délai d’un mois. Si ta demande est complexe, il peut être prolongé de deux mois ; nous te le dirons pendant le premier. Nous pouvons te demander de confirmer que le compte est bien le tien.</li>
+<li>Si notre réponse ne te convient pas, tu peux adresser une réclamation à la CNIL : www.cnil.fr.</li>
+</ul>
+</section>
+<section>
+<h2>Si cette politique change</h2>
+<p>Nous changeons la date en haut de page. Si le changement est important (nouveau prestataire, nouvelle donnée, nouvel usage), l’app te le dit avant qu’il s’applique, et te redemande ton accord quand il le faut.</p>
+</section>
 <nav><a href="../confidentialite/">Politique de confidentialité</a>
 <a href="../cgu/">Conditions d’utilisation</a>
 <a href="../suppression-compte/">Supprimer ton compte</a>
